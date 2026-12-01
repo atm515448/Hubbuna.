@@ -10,20 +10,10 @@ function showPage(page, updateHash=true){
   document.querySelectorAll('.app-page').forEach(el=>el.classList.toggle('is-active',el.dataset.page===page));
   document.querySelectorAll('[data-route]').forEach(a=>a.classList.toggle('active',a.dataset.route===page));
   $('mainNav').classList.remove('open');
-  const footer=document.querySelector('.app-footer');
-  if(footer) footer.hidden = page!=='home';
   if(updateHash && location.hash!=='#'+page) history.pushState({page},'', '#'+page);
   window.scrollTo({top:0,behavior:'smooth'});
 }
-document.addEventListener('click',e=>{
-  const link=e.target.closest('a[href^="#"]');
-  if(!link) return;
-  const page=link.getAttribute('href').slice(1);
-  if(['home','us','story','letters','funny','poems','gallery','duas','more'].includes(page)){
-    e.preventDefault();
-    showPage(page);
-  }
-});
+document.querySelectorAll('[data-route]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showPage(a.dataset.route)}));
 window.addEventListener('popstate',()=>showPage(location.hash.slice(1)||'home',false));
 showPage(location.hash.slice(1)||'home',false);
 
@@ -74,7 +64,7 @@ const poems=[
 {title:'Abu Abdullah',tag:'HAUSA',text:'Aiki da gaskiya su zama ado,\nHakuri ya zama abokin tafiya,\nBa alkawari da baki kadai ba,\nSai kyakkyawan hali a kowace rana.'},
 {title:'Makoma',tag:'HAUSA',text:'Gobe a hannun Allah take,\nMu yi kokari, mu yi addu’a,\nMu zabi alheri a yau,\nMu bar sakamako ga Mahalicci.'}
 ];
-function renderPoems(){if(!$('poemList'))return;$('poemList').innerHTML=poems.map(x=>`<article class="poem-card"><small>${escapeHTML(x.tag)}</small><h3>${escapeHTML(x.title)}</h3><p>${escapeHTML(x.text).replace(/\n/g,'<br>')}</p></article>`).join('')}
+function renderPoems(){$('poemList').innerHTML=poems.map(x=>`<article class="poem-card"><small>${escapeHTML(x.tag)}</small><h3>${escapeHTML(x.title)}</h3><p>${escapeHTML(x.text).replace(/\n/g,'<br>')}</p></article>`).join('')}
 function renderMemories(){const saved=read('hb_memories');const items=[...storyFoundations,...saved];$('memoryList').innerHTML=items.map(x=>`<article class="memory-item"><small>${escapeHTML(x.date||'A REAL MEMORY')}</small><h3>${escapeHTML(x.title)}</h3><p>${escapeHTML(x.text)}</p></article>`).join('')}
 function renderLetters(){const items=read('hb_letters');$('letterList').innerHTML=items.map(x=>`<article class="story-card"><small>${escapeHTML(x.date)}</small><h3>${escapeHTML(x.title)}</h3><p>${escapeHTML(x.text)}</p></article>`).join('')}
 function renderJokes(){const custom=read('hb_jokes');$('jokeList').innerHTML=[...starterJokes.map(x=>({title:x[0],text:x[1],date:'Hausa Dariya'})),...custom].map(x=>`<article class="story-card"><small>😂 ${escapeHTML(x.date||'Our joke corner')}</small><h3>${escapeHTML(x.title)}</h3><p>${escapeHTML(x.text)}</p></article>`).join('')}
@@ -94,7 +84,7 @@ function blobToData(blob){return new Promise((resolve,reject)=>{const r=new File
 function download(content,name,type){const a=document.createElement('a');const url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
 $('exportData').onclick=()=>download(JSON.stringify({memories:read('hb_memories'),letters:read('hb_letters'),jokes:read('hb_jokes')},null,2),'hubbuna-text-backup.json','application/json');
 $('clearData').onclick=()=>{if(confirm('Clear saved memories, letters and custom stories from this browser? Photos will not be deleted.')){['hb_memories','hb_letters','hb_jokes'].forEach(k=>localStorage.removeItem(k));renderMemories();renderLetters();renderJokes();toast('Text data cleared')}};
-$('themeToggle').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('hb_theme',document.body.classList.contains('dark')?'dark':'light')};
+$('themeToggle').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('hb_theme',document.body.classList.contains('dark')?'dark':'light');toast(document.body.classList.contains('dark')?'Night mode 🌙':'Day mode ☀️')};
 if(localStorage.getItem('hb_theme')==='dark')document.body.classList.add('dark');
 renderMemories();renderLetters();renderJokes();renderPoems();renderPhotos();
 

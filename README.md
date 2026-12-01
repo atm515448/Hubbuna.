@@ -7,7 +7,7 @@ A private, mobile-first romantic and Islamic-inspired keepsake app for **Abdussa
 
 ## What's included
 - Redesigned responsive interface with larger phone-friendly typography, stronger plum/rose/gold palette, spacious cards and mobile bottom navigation.
-- Page-based navigation with independent Home, Us, Our Story, Love Notes, Smile Corner, Poems, Gallery, Duas and More screens. Internal buttons and menu links use the same router; the footer is limited to Home.
+- Page-based navigation so each area opens separately, with compact consistent cards and responsive two-column layouts on larger screens.
 - Poems & Sweet Words page with five original short poems.
 - Our Story section built around the facts actually provided: both names, Kunyas, Kaunata nickname, the purpose of HUBBUNA, relationship values and hopes. It does not invent a meeting date or events. Add genuine memories in your own words.
 - Love notes, Hausa Smile Corner, private photo gallery, Qur'anic duas, dark mode and PWA install prompt.
