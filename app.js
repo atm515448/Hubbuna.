@@ -7,14 +7,36 @@ $('menuBtn').addEventListener('click',()=>$('mainNav').classList.toggle('open'))
 document.querySelectorAll('#mainNav a').forEach(a=>a.addEventListener('click',()=>$('mainNav').classList.remove('open')));
 
 const starterJokes=[
-["Malamin lissafi","Malam ya tambayi dalibi: Idan kana da apple biyar, na karbe biyu, me ya rage? Dalibi ya ce: Fushi malam, domin ba naka ba ne! 😂"],
-["Wayar zamani","Wani ya ce wa abokinsa: Wayata tana da memory 256GB. Abokin ya ce: To ka saka min tunanin bashi na ciki, ko za ta manta?"],
-["Mai azumi","Wani yaro ya ce: Baba yau na yi azumi. Baba ya ce: Har zuwa yaushe? Ya ce: Har zuwa lokacin da na tuna akwai kunu a fridge!"],
-["A makaranta","Malam: Me yasa ka makara? Dalibi: Na bi mafarki ne malam. Malam: Wane irin mafarki? Dalibi: Na yi mafarkin ina tafiya a hankali, ban so in farka kafin in isa ba!"],
-["Kaza mai wayo","Wani ya kori kaza tana gudu. Ya ce: Tsaya! Kazar ta ce: Ka fara gaya min dalilin da zai sa in tsaya!"],
-["A kasuwa","Mai saye: Wannan agogon nawa ne? Mai kaya: Naira dubu goma. Mai saye: Yana nuna lokaci kuwa? Mai kaya: A'a, yana tunatar da kai cewa ka kashe dubu goma!"],
-["Bature da Hausa","Bature ya tambayi yaro: How are you? Yaron ya ce: Lafiya kalau. Bature ya ce: I don't understand. Yaron ya ce: Ni ma ban gane Turancin naka ba!"],
-["Bacci","Wani ya ce: Ina son in rage bacci. Abokinsa ya ce: Ka fara da cire matashin kai daga karkashin kanka. Ya ce: Kai! Wannan shawara ce ko korar ni daga gida?"]
+["Dalibin da ya yi shiri","Malam: Me ya sa ba ka yi homework ba? Dalibi: Na yi niyya sosai malam. Malam: To ina aikin? Dalibi: Ai niyya ita ce rabin aiki! Malam: To yau za ka yi sauran rabin a ofis dina. 😂"],
+["Wayar da ta fi mai ita wayo","Wani ya sayi waya mai fingerprint. Da safe ya kasa budewa. Ya gwada babban yatsansa, karamin yatsa, har da na kafa. Abokinsa ya ce: Me kake yi? Ya ce: Jiya na yi barci a kan wayar, watakila ta haddace fuskar matashi na!"],
+["A gidan likita","Likita: Kana samun barci da wuri? Mara lafiya: Sosai. Likita: To me ya kawo ka? Mara lafiya: Ina barci da wuri, amma matsalar ita ce ina tashi da wuri don in ci gaba da tunanin bashi!"],
+["Mai neman aiki","Ma'aikaci: Kana da kwarewa? Mutum: Sosai. Ma'aikaci: Wace irin kwarewa? Mutum: Zan iya zama a gida tsawon wata uku ba tare da na gaji da zama ba. Ma'aikaci: Wannan ba kwarewar aiki ba ce. Mutum: To ku dauke ni, zan koya muku yadda ake!"],
+["Baba da remote","Baba ya ce wa dansa: Ka kawo min remote. Yaron ya kawo shi. Baba: Ka rage sautin TV. Yaron ya ce: Baba ai remote din nan ba shi da magana, sai ka danna shi!"],
+["A wajen mai gyaran waya","Mai gyara: Wayarka ta shiga ruwa? Mai ita: A'a, kawai ta yi wanka ne. Mai gyara: To me ya sa ba ta tashi? Mai ita: Wata kila ruwan ya yi sanyi, tana bukatar bargon caji!"],
+["Mai mantuwa","Wani ya je shago ya ce: Ka ba ni abin da na zo saya. Dan shago: Me ka zo saya? Ya ce: Ai shi nake kokarin tunawa tun daga gida. Ka fara kawo min kujera in zauna in tuna!"],
+["A makarantar tuƙi","Malamin tuki: Idan ka ga mutum a hanya, me za ka yi? Dalibi: Zan taka birki. Malami: Idan birkin ya ki? Dalibi: Sai in kira shi mu tattauna matsalar motar tare!"],
+["Mai cin abinci","Uwa: Me ya sa ka bar abinci a faranti? Yaro: Na bar shi ne don gobe. Uwa: Ai ba ajiya ba ne wannan. Yaro: To ki saka min a fridge, shi ma yana bukatar gida!"],
+["Kaza da agogo","Wani ya rataya agogo a dakin kaji. Abokinsa ya tambaya: Me ya sa? Ya ce: Ina son kajina su rika yin kwai a kan lokaci. Bayan kwana biyu sai kazar ta fara yin kara da karfe uku na dare, agogon ya koya mata aikin alarm!"],
+["Mai son motsa jiki","Aboki: Kana motsa jiki? Mutum: Eh, kullum. Aboki: Wane irin motsa jiki? Mutum: Ina daga wayata daga kan tebur zuwa kunne sau da yawa a rana!"],
+["A wajen mai sayar da takalma","Mai saye: Wannan takalmin zai yi min? Mai kaya: Tabbas. Mai saye: Amma yana dan matse kafa. Mai kaya: Ka saba da shi. Mai saye: Ni dai ina son takalmi ya saba da ni, ba ni in sha wahala saboda shi ba!"],
+["Dalibi da agogo","Malam: Me ya sa kake kallon agogo kullum? Dalibi: Ina jiran lokacin hutu. Malam: Amma yanzu muka fara darasi. Dalibi: Shi ya sa nake fara jira da wuri, malam!"],
+["Kudin mota","Fasinja: Nawa ne kudin zuwa kasuwa? Direba: Naira dari biyar. Fasinja: Ka rage dari biyu. Direba: To ka sauka a nan, kasuwar tana can gaba. Fasinja: Ai na ce ka rage kudin, ba ka rage hanya ba!"],
+["Aure da girki","Miji: Abincin nan ya yi dadi sosai, me kika saka? Mata: Soyayya. Miji: To me ya sa yake da gishiri sosai? Mata: Na kara soyayyar ne sau biyu, ka san ina son ka!"],
+["Mai neman sirri","Wani ya tambayi abokinsa: Yaya kake samun nutsuwa? Ya ce: Ina kashe waya. Abokin: To me kake yi bayan ka kashe ta? Ya ce: Ina zaune ina tunanin wanda zai fara nemana. Idan ba wanda ya kira ba, sai in kunna ta in duba ko network ne ya bata!"],
+["A kasuwar tumatur","Mai saye: Tumatur din nan ya yi tsada. Mai kaya: Ai ya yi kyau. Mai saye: To ni ba kyau nake nema ba, miya nake son yi!"],
+["Yaro da azumi","Baba: Yau kana azumi? Yaro: Eh. Baba: Ka ci komai? Yaro: Ban ci komai ba, na sha ruwa ne kawai. Baba: To ai ruwa ma yana karya azumi. Yaro: Na sha ne don in taimaka wa azumin kada ya ji kishirwa!"],
+["Mai gyaran agogo","Mutum: Agogona yana gaba da lokaci. Mai gyara: To ka mayar da shi baya. Mutum: Na gwada, amma yanzu ya koma jiya!"],
+["A dakin karatu","Dalibi ya shiga library ya ce: Ina neman littafin yadda ake cin jarabawa ba tare da karatu ba. Ma'aikaci: Akwai shi, amma an dauke shi. Dalibi: Wa ya dauka? Ma'aikaci: Duk wanda ya same shi bai dawo da shi ba, domin ya ci jarabawa!"],
+["Kiran waya","Wani ya kira abokinsa: Ina kake? Abokin: Ina kan hanya. Bayan awa daya ya sake kira: Har yanzu kana kan hanya? Ya ce: Eh, amma yanzu hanyar ta fara sanina!"],
+["Mai sayen agwagwa","Mai saye: Wannan agwagwar tana yin kwai? Mai kaya: A'a, agwagwa ce. Mai saye: To me ya sa ka ce tana da amfani? Mai kaya: Tana iyo, tana tafiya, kuma tana kallon ka kamar tana da shawara!"],
+["Baba da Wi-Fi","Yaro: Baba, Wi-Fi ya yanke. Baba: To ku fita ku yi magana da juna. Bayan minti biyar yaron ya dawo: Baba, mun yi magana, amma ba mu san password din tattaunawar ba!"],
+["Mai barci a aji","Malam: Me ya sa kake barci a aji? Dalibi: Ina kokarin haddace darasi ne cikin mafarki. Malam: To me ka haddace? Dalibi: Na tuna cewa na yi mafarki, amma darasin ya ki zuwa!"],
+["Dan kasuwa mai gaskiya","Mai saye: Wannan kayan sabo ne? Dan kasuwa: Sabon abu ne a gare ni, amma ban san ko a gare ka sabon abu ne ba!"],
+["A wajen mai aski","Mutum: Ka rage min gashi kadan. Mai aski ya rage sosai. Mutum: Na ce kadan fa! Mai aski: Na rage kadan ne, sai dai na rage shi a dukkan kai!"],
+["Makaranta da hutu","Malam: Wa ya fi son makaranta? Kowa ya yi shiru. Malam: To wa ya fi son hutu? Duk dalibai suka daga hannu. Malam: To me ya sa kuka zo makaranta? Wani ya ce: Don mu tabbatar hutu ya zo da gaske!"],
+["Mai tambayar hanya","Mutum: Don Allah ina hanyar asibiti? Wani: Ka bi titi nan ka juya hagu. Mutum: Idan na ji sauki fa? Wani: To ka juya dama ka koma gida!"],
+["Abinci mai zafi","Yaro ya hura miya sau goma. Uwa: Me ya sa kake hura ta haka? Yaro: Ina sanyaya ta ne. Uwa: To me ya sa har yanzu ba ka ci ba? Yaro: Ina jiran ta ta gane cewa na gaji!"],
+["Mai neman arziki","Aboki: Kana son zama attajiri? Mutum: Sosai. Aboki: Ka fara da ajiye kudi. Mutum: Na fara. Aboki: Nawa ka ajiye? Mutum: Na ajiye burin zama attajiri a zuciyata!"]
 ];
 function renderMemories(){const items=read('hb_memories');$('memoryList').innerHTML=items.length?items.map((x,i)=>`<article class="memory-item"><small>${escapeHTML(x.date||'A special day')}</small><h3>${escapeHTML(x.title)}</h3><p>${escapeHTML(x.text)}</p></article>`).join(''):'<p class="privacy-note">Your shared memories will appear here when you add them.</p>'}
 function renderLetters(){const items=read('hb_letters');$('letterList').innerHTML=items.map(x=>`<article class="story-card"><small>${escapeHTML(x.date)}</small><h3>${escapeHTML(x.title)}</h3><p>${escapeHTML(x.text)}</p></article>`).join('')}

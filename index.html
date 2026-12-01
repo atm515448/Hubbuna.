@@ -16,7 +16,7 @@
   <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
   <nav id="mainNav">
     <a href="#home">Home</a><a href="#story">Our Story</a><a href="#letters">Letters</a>
-    <a href="#funny">Funny Stories</a><a href="#gallery">Gallery</a><a href="#duas">Duas</a>
+    <a href="#funny">Funny Stories</a><a href="#poems">Poems</a><a href="#gallery">Gallery</a><a href="#duas">Duas</a>
   </nav>
 </header>
 
@@ -49,13 +49,27 @@
 </section>
 
 <section class="section" id="story">
-  <div class="section-heading"><span class="eyebrow">CHAPTERS OF US</span><h2>Our Story</h2><p>Little moments can become beautiful memories.</p></div>
-  <div id="memoryList" class="timeline"></div>
+  <div class="section-heading"><span class="eyebrow">CHAPTERS OF US</span><h2>Our Story</h2><p>Ba sai labari ya zama cikakke yau ba — ana gina shi ne da hakuri, kulawa da kyawawan niyya.</p></div>
+  <article class="letter featured-letter story-intro">
+    <div class="letter-top">♡ LABARIN ABDUSSALAM DA KHADIJAH</div>
+    <p>Wasu mutane suna shigowa rayuwarka su zama dalilin murmushi. Wasu kuma su zama abin da kake yawan tunawa da shi yayin addu'a. Wannan shafin namu wuri ne na adana kalmomi masu dadi, dariya, kyawawan tunani da abubuwan da muke fatan cimmawa.</p>
+    <p>Ba wai soyayya kalmomi masu dadi kawai ba ce. Soyayya tana bukatar gaskiya, mutunta juna, hakuri, sauraron juna da tsoron Allah. Abu Abdullah da Ummu Abdullah — muna fatan Allah Ya shiryar da zukatanmu zuwa ga alheri, Ya sanya alheri a duk abin da ke gabanmu, Ya kuma ba mu ikon faranta ran juna cikin halal.</p>
+    <p class="story-signoff">Labarinmu yana ci gaba… In sha Allah. ❤️</p>
+  </article>
+  <div class="timeline story-chapters">
+    <article class="memory-item"><small>BABI NA 01 · FARKON SHAFI</small><h3>Fara da kyakkyawar niyya</h3><p>Kowane labari mai kyau yana bukatar tushe. Mu fara da gaskiya, mutunci da niyyar zama sanadin alheri ga juna.</p></article>
+    <article class="memory-item"><small>BABI NA 02 · SANIN JUNA</small><h3>Sauraro da fahimta</h3><p>Ba wai jin magana kawai ba ne; fahimtar abin da ke cikin zuciya, sanin abin da ke faranta rai, da girmama bambancin ra'ayi.</p></article>
+    <article class="memory-item"><small>BABI NA 03 · MURMUSHI</small><h3>Dariya tana da muhimmanci</h3><p>Akwai ranakun da abu daya mai ban dariya zai iya sauya yanayin yini. Mu rika ba juna dalilan murmushi, ba dalilan damuwa ba.</p></article>
+    <article class="memory-item"><small>BABI NA 04 · JARRABAWA</small><h3>Hakuri da yafiya</h3><p>Ba a gina alaka mai kyau da rashin kuskure ba. Ana gina ta ne da iya neman afuwa, yafiya, gyara da kokarin kada a maimaita abin da ya bata rai.</p></article>
+    <article class="memory-item"><small>BABI NA 05 · ADDU'A</small><h3>Allah Ya zama jagora</h3><p>Abin da ya fi kyau shi ne abin da Allah Ya zaba. Mu roki Allah Ya shiryar da mu, Ya tsare zukatanmu, Ya kuma ba mu alheri a duniya da lahira.</p></article>
+    <article class="memory-item"><small>BABI NA 06 · MAKOMA</small><h3>Gina kyakkyawar makoma</h3><p>Makoma mai kyau tana bukatar aiki, hakuri, amana da addu'a. Wannan babi zai ci gaba da cika da ainihin abubuwan da muka rayu tare.</p></article>
+  </div>
   <form id="memoryForm" class="form-card">
-    <h3>Add a special memory</h3><input id="memoryTitle" placeholder="Memory title" required maxlength="80">
-    <textarea id="memoryText" placeholder="Write a few lines..." required maxlength="500"></textarea>
-    <button class="primary-btn" type="submit">Save memory ♡</button>
+    <h3>Adana ainihin abin da ya faru</h3><input id="memoryTitle" placeholder="Taken abin tunawa" required maxlength="80">
+    <textarea id="memoryText" placeholder="Rubuta ranar, abin da ya faru, da dalilin da ya sa yake da muhimmanci..." required maxlength="500"></textarea>
+    <button class="primary-btn" type="submit">Ajiye abin tunawa ♡</button>
   </form>
+  <div id="memoryList" class="timeline"></div>
 </section>
 
 <section class="section soft" id="letters">
@@ -89,6 +103,15 @@
   <div id="photoGrid" class="photo-grid"></div>
   <button id="exportPhotos" class="secondary-btn">Export photo backup</button>
   <label class="secondary-btn import-label">Restore photo backup<input id="importPhotos" type="file" accept="application/json" hidden></label>
+</section>
+
+<section class="section soft" id="poems">
+  <div class="section-heading"><span class="eyebrow">KALMOMI DAGA ZUCIYA</span><h2>Poems & Sweet Words</h2><p>Short original poems for a little warmth in the day.</p></div>
+  <div class="card-grid poem-grid">
+    <article class="story-card poem-card"><small>01 · GA KHADIJAH</small><h3>Kaunata</h3><p>Ba furanni kadai ke kawata lambu ba,<br>Ruwa da kulawa su ne ke raya shi.<br>Ba kalmomi kadai ke gina soyayya ba,<br>Gaskiya da mutunci su ne ginshikinta.<br><br>Idan rana ta yi zafi, Allah Ya ba mu inuwa;<br>Idan hanya ta yi tsawo, Ya ba mu hakuri.<br>Ummu Abdullah, ki kasance cikin addu'ata —<br>Alheri shi ne burin zuciyata.</p></article>
+    <article class="story-card poem-card"><small>02 · ADU'A</small><h3>Abin da nake roka</h3><p>Ba na rokon rayuwa babu kalubale,<br>Ina rokon zuciya mai iya hakuri.<br>Ba na rokon hanya babu duhu,<br>Ina rokon shiriya idan haske ya dushe.<br><br>Ya Allah, Ka gyara ni kafin in nemi gyaran wani,<br>Ka koya min tausayi kafin in bukaci a tausaya min.<br>Ka sanya mu zama alheri ga juna,<br>Kuma Ka zaba mana abin da ya fi alheri.</p></article>
+    <article class="story-card poem-card"><small>03 · MURMUSHI</small><h3>Kar ki manta da murmushi</h3><p>Idan yini ya zo da gajiya,<br>Ki ba zuciyarki damar hutawa.<br>Idan damuwa ta zo da tambayoyi,<br>Ki tuna cewa ba komai ke da amsa a yau ba.<br><br>Ki yi murmushi idan kin samu dama,<br>Ki yi addu'a idan kin rasa kalma.<br>Allah Ya sanya farin ciki a ranki,<br>Ya kuma kare ki a duk inda kike.</p></article>
+  </div>
 </section>
 
 <section class="section" id="duas">
