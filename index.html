@@ -3,130 +3,125 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#8f234f">
-  <meta name="description" content="HUBBUNA — Abdussalam and Khadijah's collection of memories, kind words, laughter and prayers.">
-  <title>HUBBUNA — Abdussalam & Khadijah</title>
+  <meta name="theme-color" content="#8f244c">
+  <meta name="description" content="HUBBUNA — Our Love, Our Prayers, Our Future. A private romantic space for Abdussalam and Khadijah.">
+  <title>HUBBUNA ❤️ | Our Love, Our Prayers, Our Future</title>
   <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="topbar">
-    <a class="brand" href="#home" aria-label="Hubbuna home"><span class="brand-mark">حُ</span><span><b>HUBBUNA</b><small>حُبُّنَا · OUR LOVE</small></span></a>
-    <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">☾</button>
-  </header>
-
-  <main>
-    <section id="home" class="page active">
-      <div class="hero-card">
-        <div class="hero-glow"></div>
-        <span class="eyebrow">A LITTLE PLACE FOR OUR STORY</span>
-        <div class="heart-orbit"><span>♥</span></div>
-        <h1>Abdussalam <em>&</em><br>Khadijah</h1>
-        <p class="arabic" lang="ar" dir="rtl">حُبُّنَا</p>
-        <p class="hero-tagline">Our Love, Our Prayers, Our Future.</p>
-        <div class="hero-actions">
-          <button class="btn primary" data-go="letters">Read a love note <span>↗</span></button>
-          <button class="btn glass" data-go="funny">Make me smile 😂</button>
-        </div>
-        <div class="hero-foot"><span>MADE WITH CARE</span><span>♥</span><span>ONE MEMORY AT A TIME</span></div>
-      </div>
-      <div class="welcome-grid">
-        <article class="mini-card"><span class="mini-icon">💌</span><div><b>Kind words</b><small>Little reminders of love</small></div><button data-go="letters" aria-label="Open love letters">↗</button></article>
-        <article class="mini-card"><span class="mini-icon">😂</span><div><b>Smile corner</b><small>Funny stories for Khadijah</small></div><button data-go="funny" aria-label="Open funny stories">↗</button></article>
-        <article class="mini-card"><span class="mini-icon">📸</span><div><b>Our gallery</b><small>Memories kept on this device</small></div><button data-go="gallery" aria-label="Open gallery">↗</button></article>
-      </div>
-      <div class="section-heading"><div><span class="eyebrow">A GENTLE REMINDER</span><h2>Love is in the little things.</h2></div></div>
-      <div class="quote-card"><span class="quote-mark">“</span><p>May kindness guide our words, patience guide our hearts, and good intentions guide the path ahead.</p><small>A wish for a beautiful future</small></div>
-    </section>
-
-    <section id="profiles" class="page">
-      <div class="page-heading"><span class="eyebrow">THE PEOPLE IN THIS STORY</span><h1>Our profiles</h1><p>Two names, one shared collection of hopes and memories.</p></div>
-      <div class="profile-grid">
-        <article class="profile-card him"><div class="profile-avatar">A</div><span class="eyebrow">HIM</span><h2>Abdussalam Tahir</h2><p class="arabic" lang="ar" dir="rtl">أبو عبد الله</p><div class="profile-label">Kunya</div><b>Abu Abdullah</b><p class="profile-note">A heart hoping to give care, respect and sincerity.</p></article>
-        <article class="profile-card her"><div class="profile-avatar">K</div><span class="eyebrow">HER</span><h2>Khadijah Lawal</h2><p class="arabic" lang="ar" dir="rtl">أم عبد الله</p><div class="profile-label">Kunya</div><b>Ummu Abdullah</b><div class="profile-label">Nickname</div><b>Kaunata ❤️</b><p class="profile-note">A special person whose happiness matters.</p></article>
-      </div>
-      <div class="note-box"><b>Our motto</b><p>Our Love, Our Prayers, Our Future.</p><p class="muted">Soyayyarmu · Addu'o'inmu · Makomarmu</p></div>
-    </section>
-
-    <section id="story" class="page">
-      <div class="page-heading"><span class="eyebrow">CHAPTER BY CHAPTER</span><h1>Our story</h1><p>A timeline you can fill with real moments as they happen.</p></div>
-      <div class="timeline" id="timeline">
-        <div class="timeline-item"><span class="timeline-dot">♥</span><div><small>THE BEGINNING</small><h3>A story still being written</h3><p>Add your first memory below. Keep the details true to your journey.</p></div></div>
-      </div>
-      <form id="memoryForm" class="form-card">
-        <h3>Add a memory</h3>
-        <label>Title<input id="memoryTitle" required maxlength="70" placeholder="A moment to remember"></label>
-        <label>Date<input id="memoryDate" type="date"></label>
-        <label>Your memory<textarea id="memoryText" required maxlength="500" placeholder="Write what happened..."></textarea></label>
-        <button class="btn primary" type="submit">Save memory</button>
-      </form>
-    </section>
-
-    <section id="letters" class="page">
-      <div class="page-heading"><span class="eyebrow">WORDS FROM THE HEART</span><h1>Love letters</h1><p>Gentle messages you can read, personalise and save.</p></div>
-      <div class="letter-feature"><span class="letter-stamp">♥</span><small>A NOTE FOR KHADIJAH</small><h2>To my Kaunata,</h2><p>May your day be lighter than yesterday and your heart be full of reasons to smile. You deserve kindness, respect, peace and sincere prayers. Never forget that your happiness matters.</p><p class="signature">With care, Abdussalam</p></div>
-      <div class="section-heading"><div><span class="eyebrow">WRITE YOUR OWN</span><h2>Create a love note</h2></div></div>
-      <form id="letterForm" class="form-card">
-        <label>Message title<input id="letterTitle" required maxlength="70" placeholder="A little note for you"></label>
-        <label>Message<textarea id="letterText" required maxlength="1000" placeholder="Write something kind..."></textarea></label>
-        <button class="btn primary" type="submit">Save note</button>
-      </form>
-      <div id="savedLetters" class="stack-list"></div>
-    </section>
-
-    <section id="funny" class="page">
-      <div class="page-heading"><span class="eyebrow">THE SMILE CORNER 😂</span><h1>Little laughs</h1><p>Light-hearted Hausa stories to brighten Khadijah's day.</p></div>
-      <div class="funny-intro"><span>😄</span><div><b>Warning: sudden smiling may occur.</b><small>Harmless jokes, soft humour and no teasing.</small></div></div>
-      <div id="funnyList" class="funny-list"></div>
-      <div class="form-card add-joke">
-        <h3>Add your own funny story</h3>
-        <form id="jokeForm">
-          <label>Story title<input id="jokeTitle" required maxlength="70" placeholder="Misali: Wayar da ta fi mai ita hankali"></label>
-          <label>Story<textarea id="jokeText" required maxlength="800" placeholder="Rubuta labarin ban dariyarka..."></textarea></label>
-          <button class="btn primary" type="submit">Add funny story 😂</button>
-        </form>
-      </div>
-    </section>
-
-    <section id="gallery" class="page">
-      <div class="page-heading"><span class="eyebrow">MOMENTS WORTH KEEPING</span><h1>Our gallery</h1><p>Choose photos from your phone and keep them on this device.</p></div>
-      <div class="privacy-note">🔒 Photos are saved in this browser on this device. They are <b>not uploaded</b> to a server. Clearing browser data or changing devices may remove them, so export a backup regularly.</div>
-      <form id="photoForm" class="form-card">
-        <label>Choose a photo<input id="photoFile" type="file" accept="image/*" required></label>
-        <label>Caption<input id="photoCaption" maxlength="100" placeholder="A moment worth remembering"></label>
-        <button class="btn primary" type="submit">Add to gallery</button>
-      </form>
-      <div class="gallery-toolbar"><span id="photoCount">0 photos</span><div><button class="btn small" id="exportPhotos">Export backup</button><label class="btn small file-label">Import backup<input id="importPhotos" type="file" accept="application/json,.json" hidden></label></div></div>
-      <div id="photoGrid" class="photo-grid"><div class="empty-state">Your gallery is waiting for its first memory. 📷</div></div>
-    </section>
-
-    <section id="duas" class="page">
-      <div class="page-heading"><span class="eyebrow">PRAYERS & GOOD WISHES</span><h1>Du'a corner</h1><p>Simple prayers for goodness, guidance and a peaceful future.</p></div>
-      <article class="dua-card"><p class="arabic" lang="ar" dir="rtl">رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا</p><p>Rabbanaa hab lanaa min azwaajinaa wa dhurriyyaatinaa qurrata a'yunin waj'alnaa lil-muttaqeena imaamaa.</p><b>Hausa:</b><p>Ya Ubangijinmu, Ka ba mu daga matanmu da zuriyarmu abin sanyaya idanu, kuma Ka sanya mu shugabanni ga masu taƙawa.</p><small>Suratul-Furqan 25:74</small></article>
-      <article class="dua-card"><p class="arabic" lang="ar" dir="rtl">رَبِّ إِنِّي لِمَا أَنْزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ</p><p>Rabbi inni limaa anzalta ilayya min khayrin faqeer.</p><b>Hausa:</b><p>Ya Ubangijina, lalle ni mai buƙata ne ga duk wani alheri da Ka saukar mini.</p><small>Suratul-Qasas 28:24</small></article>
-      <div class="note-box"><b>A gentle intention</b><p>May Allah guide both hearts towards what is good, make your intentions sincere, and grant what is best in this life and the next. Ameen.</p></div>
-    </section>
-
-    <section id="settings" class="page">
-      <div class="page-heading"><span class="eyebrow">MAKE IT YOURS</span><h1>Settings</h1><p>Manage your app preferences and saved content.</p></div>
-      <div class="settings-card"><div><b>App appearance</b><small>Switch between light and dark mode.</small></div><button class="btn small" id="settingsTheme">Toggle theme</button></div>
-      <div class="settings-card"><div><b>Install HUBBUNA</b><small>Add the app to your phone's home screen.</small></div><button class="btn small" id="installBtn">Install app</button></div>
-      <div class="settings-card"><div><b>Export your text memories</b><small>Download saved notes, memories and stories as JSON.</small></div><button class="btn small" id="exportData">Export data</button></div>
-      <div class="settings-card"><div><b>Clear saved text data</b><small>This removes saved memories, letters and custom stories from this browser.</small></div><button class="btn small danger" id="clearData">Clear data</button></div>
-      <div class="about-card"><span class="brand-mark">حُ</span><h2>HUBBUNA</h2><p class="arabic" lang="ar" dir="rtl">حُبُّنَا</p><p>Our Love, Our Prayers, Our Future.</p><small>Created by Abdussalam Tahir Malumfashi<br>ATM Digital Solutions & Services</small></div>
-    </section>
-  </main>
-
-  <nav class="bottom-nav" aria-label="Main navigation">
-    <button class="nav-item active" data-page="home"><span>⌂</span><small>Home</small></button>
-    <button class="nav-item" data-page="profiles"><span>♡</span><small>Us</small></button>
-    <button class="nav-item" data-page="story"><span>✧</span><small>Story</small></button>
-    <button class="nav-item" data-page="funny"><span>😂</span><small>Laugh</small></button>
-    <button class="nav-item" data-page="gallery"><span>▧</span><small>Photos</small></button>
-    <button class="nav-item" data-page="settings"><span>⚙</span><small>More</small></button>
+<header class="topbar">
+  <a class="brand" href="#home"><span class="brand-mark">ح</span><span>HUBBUNA<small>حُبُّنَا</small></span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  <nav id="mainNav">
+    <a href="#home">Home</a><a href="#story">Our Story</a><a href="#letters">Letters</a>
+    <a href="#funny">Funny Stories</a><a href="#gallery">Gallery</a><a href="#duas">Duas</a>
   </nav>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js"></script>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <span class="eyebrow">A LITTLE WORLD MADE FOR TWO</span>
+    <div class="arabic-title">حُبُّنَا</div>
+    <h1>Abdussalam <span>&</span> Khadijah</h1>
+    <p class="hero-tag">Our Love, Our Prayers, Our Future.</p>
+    <p class="hero-hausa">Soyayyarmu • Addu'o'inmu • Makomarmu</p>
+    <a class="primary-btn" href="#story">Explore our story <span>♡</span></a>
+  </div>
+  <div class="hero-bottom">Made with love, duas and beautiful intentions</div>
+</section>
+
+<section class="section intro-grid">
+  <article class="profile-card">
+    <div class="avatar">أ</div><span class="eyebrow">HIS SIDE</span>
+    <h2>Abdussalam Tahir</h2><p class="nickname">Abu Abdullah · أبو عبد الله</p>
+    <p>A heart that hopes to build a future with kindness, patience and faith.</p>
+  </article>
+  <div class="heart-divider">♡</div>
+  <article class="profile-card">
+    <div class="avatar rose">خ</div><span class="eyebrow">HER SIDE</span>
+    <h2>Khadijah Lawal</h2><p class="nickname">Ummu Abdullah · أم عبد الله</p>
+    <p>Kaunata ❤️ — may every chapter bring you peace, laughter and happiness.</p>
+  </article>
+</section>
+
+<section class="section" id="story">
+  <div class="section-heading"><span class="eyebrow">CHAPTERS OF US</span><h2>Our Story</h2><p>Little moments can become beautiful memories.</p></div>
+  <div id="memoryList" class="timeline"></div>
+  <form id="memoryForm" class="form-card">
+    <h3>Add a special memory</h3><input id="memoryTitle" placeholder="Memory title" required maxlength="80">
+    <textarea id="memoryText" placeholder="Write a few lines..." required maxlength="500"></textarea>
+    <button class="primary-btn" type="submit">Save memory ♡</button>
+  </form>
+</section>
+
+<section class="section soft" id="letters">
+  <div class="section-heading"><span class="eyebrow">WORDS FROM THE HEART</span><h2>Love Letters</h2><p>Words worth keeping close.</p></div>
+  <article class="letter featured-letter"><div class="letter-top">♡ A NOTE FOR KAUNATA</div>
+    <p>My dear Khadijah, may your days be filled with reasons to smile. May Allah guide our intentions, bless what is good for us, and grant us a future built on mercy, respect and faith. You deserve gentleness, sincere prayers and happiness.</p>
+    <span>With love, Abu Abdullah</span>
+  </article>
+  <form id="letterForm" class="form-card">
+    <h3>Write a letter</h3><input id="letterTitle" placeholder="Give your letter a title" required maxlength="80">
+    <textarea id="letterText" placeholder="Write your message..." required maxlength="1500"></textarea>
+    <button class="primary-btn" type="submit">Save letter ♡</button>
+  </form>
+  <div id="letterList" class="card-grid"></div>
+</section>
+
+<section class="section" id="funny">
+  <div class="section-heading"><span class="eyebrow">DON'T FORGET TO LAUGH</span><h2>Hausa Dariya Corner 😂</h2><p>Small jokes for a big smile. These are fictional, light-hearted stories.</p></div>
+  <div id="jokeList" class="card-grid"></div>
+  <form id="jokeForm" class="form-card">
+    <h3>Add a funny story</h3><input id="jokeTitle" placeholder="Story title" required maxlength="80">
+    <textarea id="jokeText" placeholder="Rubuta labarinka mai ban dariya..." required maxlength="1200"></textarea>
+    <button class="primary-btn" type="submit">Add story 😂</button>
+  </form>
+</section>
+
+<section class="section soft" id="gallery">
+  <div class="section-heading"><span class="eyebrow">MOMENTS TO TREASURE</span><h2>Our Gallery</h2><p>Choose pictures from your phone. They stay in this browser on this device.</p></div>
+  <label class="upload-box">＋ Add photos from device<input type="file" id="photoInput" accept="image/*" multiple hidden></label>
+  <p class="privacy-note">🔒 Privacy: photos are stored locally in this browser and are not automatically uploaded online. Export a backup before clearing browser data or changing devices.</p>
+  <div id="photoGrid" class="photo-grid"></div>
+  <button id="exportPhotos" class="secondary-btn">Export photo backup</button>
+  <label class="secondary-btn import-label">Restore photo backup<input id="importPhotos" type="file" accept="application/json" hidden></label>
+</section>
+
+<section class="section" id="duas">
+  <div class="section-heading"><span class="eyebrow">PRAYERS FOR A BLESSED FUTURE</span><h2>Dua Corner</h2><p>May Allah place goodness in our intentions and our future.</p></div>
+  <div class="dua-card"><div class="dua-ar">رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ</div><p>Our Lord, grant us from among our spouses and offspring comfort to our eyes. (Qur'an 25:74)</p><span>Ya Allah, Ka ba mu iyalai da zuri'a wadanda za su zama sanyin ido.</span></div>
+  <div class="dua-card"><div class="dua-ar">رَبِّ إِنِّي لِمَا أَنْزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ</div><p>My Lord, indeed I am, for whatever good You would send down to me, in need. (Qur'an 28:24)</p><span>Ya Ubangijina, ni mai bukatar duk wani alheri da Ka saukar zuwa gare ni ne.</span></div>
+</section>
+
+<section class="section settings-section">
+  <div class="section-heading"><span class="eyebrow">MAKE IT YOURS</span><h2>Settings</h2></div>
+  <button id="themeToggle" class="secondary-btn">Switch appearance</button>
+  <button id="exportData" class="secondary-btn">Export memories & letters</button>
+  <button id="clearData" class="danger-btn">Clear text data</button>
+  <p class="privacy-note">Text entries are stored in this browser on this device. There is no account or cloud sync in this version.</p>
+</section>
+</main>
+
+<footer><div class="footer-heart">♡</div><h2>HUBBUNA · حُبُّنَا</h2><p>Our Love, Our Prayers, Our Future.</p><small>Created by Abdussalam Tahir Malumfashi · ATM Digital Solutions & Services</small></footer>
+
+<!-- PWA INSTALL POPUP -->
+<div class="install-overlay" id="installOverlay" aria-hidden="true">
+  <section class="install-modal" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <button class="modal-close" id="closeInstall" aria-label="Close">×</button>
+    <div class="install-heart">♡</div>
+    <span class="eyebrow">KEEP OUR LITTLE WORLD CLOSE</span>
+    <h2 id="installTitle">Install HUBBUNA</h2>
+    <p>Keep our special moments close, anytime. Add HUBBUNA to your home screen for a more app-like experience. ❤️</p>
+    <button class="primary-btn install-now" id="installNow">Install Now</button>
+    <button class="text-btn" id="maybeLater">Maybe Later</button>
+    <p class="install-help" id="installHelp">You can install it from your browser menu using “Add to Home screen” if the install button is unavailable.</p>
+  </section>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
 </body>
 </html>
