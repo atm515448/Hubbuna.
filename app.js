@@ -4,8 +4,18 @@ const write = (key, value) => localStorage.setItem(key, JSON.stringify(value));
 const escapeHTML = (s='') => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600);}
 $('menuBtn').addEventListener('click',()=>$('mainNav').classList.toggle('open'));
-document.querySelectorAll('#mainNav a').forEach(a=>a.addEventListener('click',()=>$('mainNav').classList.remove('open')));
-document.querySelectorAll('.mobile-dock a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.mobile-dock a').forEach(x=>x.classList.remove('active'));a.classList.add('active')}));
+function showPage(page, updateHash=true){
+  const valid=['home','us','story','letters','funny','poems','gallery','duas','more'];
+  if(!valid.includes(page)) page='home';
+  document.querySelectorAll('.app-page').forEach(el=>el.classList.toggle('is-active',el.dataset.page===page));
+  document.querySelectorAll('[data-route]').forEach(a=>a.classList.toggle('active',a.dataset.route===page));
+  $('mainNav').classList.remove('open');
+  if(updateHash && location.hash!=='#'+page) history.pushState({page},'', '#'+page);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-route]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showPage(a.dataset.route)}));
+window.addEventListener('popstate',()=>showPage(location.hash.slice(1)||'home',false));
+showPage(location.hash.slice(1)||'home',false);
 
 const starterJokes=[
 ["Dalibin da ya yi shiri","Malam: Me ya sa ba ka yi homework ba? Dalibi: Na yi niyya sosai malam. Malam: To ina aikin? Dalibi: Ai niyya ita ce rabin aiki! Malam: To yau za ka yi sauran rabin a ofis dina. 😂"],
@@ -47,6 +57,14 @@ const storyFoundations=[
 {date:'THE VALUES',title:'Respect, patience and sincerity',text:'A lasting bond needs more than sweet words. It needs honesty, good character, listening, patience, mercy and respect — especially when days are difficult.'},
 {date:'THE HOPE',title:'Our Love, Our Prayers, Our Future',text:'The future is not something this app can predict. It is a hope to approach with sincere intentions, dua, wise choices and trust in Allah.'}
 ];
+const poems=[
+{title:'Addu’ar Alheri',tag:'HAUSA',text:'Allah Ya sa alheri ya zama jagora,\nYa sa gaskiya ta zama haske,\nIdan hanya ta yi tsawo, mu tuna da addu’a,\nDomin abin da aka nema da alheri ya fi dadin zuciya.'},
+{title:'Kaunata',tag:'HAUSA',text:'Ba wai kalma kawai ba ce,\nSuna ne mai dauke da kulawa,\nMurmushi ya zama kamar safiya,\nAllah Ya kiyaye ki cikin rahama.'},
+{title:'A Quiet Prayer',tag:'ENGLISH',text:'May peace find you in the morning,\nMay courage stay when days are long,\nMay every step be guided by goodness,\nAnd may your heart remain strong.'},
+{title:'Abu Abdullah',tag:'HAUSA',text:'Aiki da gaskiya su zama ado,\nHakuri ya zama abokin tafiya,\nBa alkawari da baki kadai ba,\nSai kyakkyawan hali a kowace rana.'},
+{title:'Makoma',tag:'HAUSA',text:'Gobe a hannun Allah take,\nMu yi kokari, mu yi addu’a,\nMu zabi alheri a yau,\nMu bar sakamako ga Mahalicci.'}
+];
+function renderPoems(){$('poemList').innerHTML=poems.map(x=>`<article class="poem-card"><small>${escapeHTML(x.tag)}</small><h3>${escapeHTML(x.title)}</h3><p>${escapeHTML(x.text).replace(/\n/g,'<br>')}</p></article>`).join('')}
 function renderMemories(){const saved=read('hb_memories');const items=[...storyFoundations,...saved];$('memoryList').innerHTML=items.map(x=>`<article class="memory-item"><small>${escapeHTML(x.date||'A REAL MEMORY')}</small><h3>${escapeHTML(x.title)}</h3><p>${escapeHTML(x.text)}</p></article>`).join('')}
 function renderLetters(){const items=read('hb_letters');$('letterList').innerHTML=items.map(x=>`<article class="story-card"><small>${escapeHTML(x.date)}</small><h3>${escapeHTML(x.title)}</h3><p>${escapeHTML(x.text)}</p></article>`).join('')}
 function renderJokes(){const custom=read('hb_jokes');$('jokeList').innerHTML=[...starterJokes.map(x=>({title:x[0],text:x[1],date:'Hausa Dariya'})),...custom].map(x=>`<article class="story-card"><small>😂 ${escapeHTML(x.date||'Our joke corner')}</small><h3>${escapeHTML(x.title)}</h3><p>${escapeHTML(x.text)}</p></article>`).join('')}
@@ -68,7 +86,7 @@ $('exportData').onclick=()=>download(JSON.stringify({memories:read('hb_memories'
 $('clearData').onclick=()=>{if(confirm('Clear saved memories, letters and custom stories from this browser? Photos will not be deleted.')){['hb_memories','hb_letters','hb_jokes'].forEach(k=>localStorage.removeItem(k));renderMemories();renderLetters();renderJokes();toast('Text data cleared')}};
 $('themeToggle').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('hb_theme',document.body.classList.contains('dark')?'dark':'light')};
 if(localStorage.getItem('hb_theme')==='dark')document.body.classList.add('dark');
-renderMemories();renderLetters();renderJokes();renderPhotos();
+renderMemories();renderLetters();renderJokes();renderPoems();renderPhotos();
 
 /* Install prompt: show once per browser unless user chooses to install. */
 let deferredInstallPrompt=null;
