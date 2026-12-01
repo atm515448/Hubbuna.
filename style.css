@@ -33,3 +33,13 @@
  .mobile-dock a{font-size:10px}
  .mobile-dock a span{font-size:21px}
 }
+
+/* HUBBUNA repair v5: independent page visibility and consistent layouts */
+.app-footer[hidden]{display:none!important}
+.poem-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:900px;margin:24px auto}
+.poem-card{min-width:0;overflow-wrap:anywhere}
+.app-page{scroll-margin-top:90px}
+@media(max-width:760px){
+  .poem-grid{grid-template-columns:1fr;gap:12px}
+  .poem-card{padding:20px;border-radius:18px}
+}
