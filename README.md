@@ -19,6 +19,8 @@ A private, mobile-first romantic and Islamic-inspired keepsake app for **Abdussa
 
 - **v7**: profile cards and an Our Identity table, seven original Hausa/English love songs (including *Khadijah – Adɗu'ata* and *Habibaty – My Prayer For You*), Hausa-English love messages with Copy/Share, Arabic love words, an expanded Dua Corner (protection, health, knowledge, provision, family) and a private music player.
 
+- **v8**: the app now speaks in Habiby's own voice. Laugh & Learn has 22 long Hausa stories (funny, love, compassion, learning, awareness) with save, share, copy and Surprise me. Our Story is a first-person love letter in Hausa and English. Added Message of the day, a full-screen photo viewer with captions, and PNG app icons.
+
 ## Privacy and storage
 Photos are stored in IndexedDB in the current browser on this device and are not automatically uploaded. Text memories, letters and custom stories use local browser storage. There is no login, cloud sync or remote backup in this version. Export backups before clearing browser data or changing devices.
 
