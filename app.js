@@ -5,6 +5,7 @@ const escapeHTML = (s='') => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<
 function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600);}
 $('menuBtn').addEventListener('click',()=>$('mainNav').classList.toggle('open'));
 document.querySelectorAll('#mainNav a').forEach(a=>a.addEventListener('click',()=>$('mainNav').classList.remove('open')));
+document.querySelectorAll('.mobile-dock a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.mobile-dock a').forEach(x=>x.classList.remove('active'));a.classList.add('active')}));
 
 const starterJokes=[
 ["Dalibin da ya yi shiri","Malam: Me ya sa ba ka yi homework ba? Dalibi: Na yi niyya sosai malam. Malam: To ina aikin? Dalibi: Ai niyya ita ce rabin aiki! Malam: To yau za ka yi sauran rabin a ofis dina. 😂"],
@@ -38,7 +39,15 @@ const starterJokes=[
 ["Abinci mai zafi","Yaro ya hura miya sau goma. Uwa: Me ya sa kake hura ta haka? Yaro: Ina sanyaya ta ne. Uwa: To me ya sa har yanzu ba ka ci ba? Yaro: Ina jiran ta ta gane cewa na gaji!"],
 ["Mai neman arziki","Aboki: Kana son zama attajiri? Mutum: Sosai. Aboki: Ka fara da ajiye kudi. Mutum: Na fara. Aboki: Nawa ka ajiye? Mutum: Na ajiye burin zama attajiri a zuciyata!"]
 ];
-function renderMemories(){const items=read('hb_memories');$('memoryList').innerHTML=items.length?items.map((x,i)=>`<article class="memory-item"><small>${escapeHTML(x.date||'A special day')}</small><h3>${escapeHTML(x.title)}</h3><p>${escapeHTML(x.text)}</p></article>`).join(''):'<p class="privacy-note">Your shared memories will appear here when you add them.</p>'}
+const storyFoundations=[
+{date:'THE NAMES',title:'Abdussalam & Khadijah',text:'This space was made for Abdussalam Tahir and Khadijah Lawal. Two names held here with care — and a story that should be told truthfully, in their own words.'},
+{date:'THE NAMES WE KEEP',title:'Abu Abdullah & Ummu Abdullah',text:'Abdussalam is known here as Abu Abdullah (أبو عبد الله), and Khadijah as Ummu Abdullah (أم عبد الله). These are the names and identities chosen for this little world.'},
+{date:'A SPECIAL NAME',title:'Kaunata ❤️',text:'A loving nickname for Khadijah: Kaunata. A small word can carry affection, warmth and a reminder that someone is thought of.'},
+{date:'WHAT THIS SPACE HOLDS',title:'Words, laughter and memories',text:'HUBBUNA keeps love notes, Hausa humour, photographs, duas and personal memories together. The moments saved here should be real and meaningful to both of you.'},
+{date:'THE VALUES',title:'Respect, patience and sincerity',text:'A lasting bond needs more than sweet words. It needs honesty, good character, listening, patience, mercy and respect — especially when days are difficult.'},
+{date:'THE HOPE',title:'Our Love, Our Prayers, Our Future',text:'The future is not something this app can predict. It is a hope to approach with sincere intentions, dua, wise choices and trust in Allah.'}
+];
+function renderMemories(){const saved=read('hb_memories');const items=[...storyFoundations,...saved];$('memoryList').innerHTML=items.map(x=>`<article class="memory-item"><small>${escapeHTML(x.date||'A REAL MEMORY')}</small><h3>${escapeHTML(x.title)}</h3><p>${escapeHTML(x.text)}</p></article>`).join('')}
 function renderLetters(){const items=read('hb_letters');$('letterList').innerHTML=items.map(x=>`<article class="story-card"><small>${escapeHTML(x.date)}</small><h3>${escapeHTML(x.title)}</h3><p>${escapeHTML(x.text)}</p></article>`).join('')}
 function renderJokes(){const custom=read('hb_jokes');$('jokeList').innerHTML=[...starterJokes.map(x=>({title:x[0],text:x[1],date:'Hausa Dariya'})),...custom].map(x=>`<article class="story-card"><small>😂 ${escapeHTML(x.date||'Our joke corner')}</small><h3>${escapeHTML(x.title)}</h3><p>${escapeHTML(x.text)}</p></article>`).join('')}
 $('memoryForm').addEventListener('submit',e=>{e.preventDefault();const a=read('hb_memories');a.unshift({title:$('memoryTitle').value.trim(),text:$('memoryText').value.trim(),date:new Date().toLocaleDateString()});write('hb_memories',a);e.target.reset();renderMemories();toast('Memory saved ❤️')});

@@ -1,19 +1,12 @@
 {
   "name": "HUBBUNA — Our Love, Our Prayers, Our Future",
   "short_name": "HUBBUNA",
-  "description": "A private romantic space for Abdussalam Tahir and Khadijah Lawal.",
+  "description": "A private space for Abdussalam Tahir and Khadijah Lawal: story, letters, laughter, memories and duas.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#fffaf8",
-  "theme_color": "#8f244c",
+  "background_color": "#fff9f6",
+  "theme_color": "#63264f",
   "orientation": "portrait",
-  "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
 }

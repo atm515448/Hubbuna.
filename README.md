@@ -1,27 +1,23 @@
 # HUBBUNA (حُبُّنَا)
 
-**Our Love, Our Prayers, Our Future.**
+**Our Love, Our Prayers, Our Future.**  
+**Soyayyarmu • Addu'o'inmu • Makomarmu.**
 
-A romantic, Islamic-inspired personal web app for Abdussalam Tahir and Khadijah Lawal.
+A private, mobile-first romantic and Islamic-inspired keepsake app for **Abdussalam Tahir (Abu Abdullah / أبو عبد الله)** and **Khadijah Lawal (Ummu Abdullah / أم عبد الله)**, affectionately called **Kaunata ❤️**.
 
-## Included in this release
-- A populated **Our Story** section with six thoughtful chapters and space to add real shared memories
-- Personal profiles and Kunyas
-- Love letter for Khadijah and a form to save personal letters
-- 30 original Hausa humour stories/jokes, plus the ability to add more
-- Three original short poems
-- Photo gallery stored locally in the browser, with export and restore backup
-- Qur'anic duas with English and Hausa explanations
-- Light/dark appearance
-- Responsive mobile layout
-- PWA manifest, service worker, offline app-shell caching and installation popup
+## What's included
+- Redesigned responsive interface with larger phone-friendly typography, stronger plum/rose/gold palette, spacious cards and mobile bottom navigation.
+- Our Story section built around the facts actually provided: both names, Kunyas, Kaunata nickname, the purpose of HUBBUNA, relationship values and hopes. It does not invent a meeting date or events. Add genuine memories in your own words.
+- Love notes, Hausa Smile Corner, private photo gallery, Qur'anic duas, dark mode and PWA install prompt.
+- Export/restore options for photos and export for text data.
+- Offline app shell through the service worker.
 
-## Publish
-Upload all files directly into the root of your GitHub repository, commit to `main`, then enable GitHub Pages from **Settings → Pages → Deploy from a branch → main → /(root)**.
+## Privacy and storage
+Photos are stored in IndexedDB in the current browser on this device and are not automatically uploaded. Text memories, letters and custom stories use local browser storage. There is no login, cloud sync or remote backup in this version. Export backups before clearing browser data or changing devices.
 
-## Privacy
-Photos are stored in IndexedDB on the current device/browser and are not automatically uploaded. Memories, letters, custom jokes and theme settings use local browser storage. This version has no login, cloud sync, or password-protected gallery. Export backups before clearing browser data or changing devices.
+## Publish on GitHub Pages
+Upload/replace all project files in the repository root, commit the changes, and ensure GitHub Pages is enabled for the correct branch and folder. Open the published HTTPS site and refresh it. If an older version remains visible, close the installed app/browser tab and clear the site's cached data or wait for the service worker update.
 
-## Creator
-Abdussalam Tahir Malumfashi  
-ATM Digital Solutions & Services
+## Credits
+Created by **Abdussalam Tahir Malumfashi**  
+**ATM Digital Solutions & Services**
