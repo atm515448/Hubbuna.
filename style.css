@@ -415,3 +415,102 @@ body.dark .day-card.is-today{background:linear-gradient(160deg,#3a2438,var(--car
 
 /* lining numerals so digits are easy to read (PIN keypad, day counts) */
 .keypad button,.day-num,.next-band em,.hero h1,.profile-card h3{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+
+
+/* ==========================================================
+   v7: profiles · tabs · chips · songs · messages · Arabic · music
+   ========================================================== */
+.profile-card .blurb{font-size:15.5px}
+.facts{margin:16px auto 8px;max-width:330px;text-align:left}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px dashed color-mix(in srgb,var(--gold) 55%,transparent)}
+.facts dt{font:500 11px/1.6 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-ink)}
+.facts dd{margin:0;font:600 21px/1.3 var(--display);color:var(--ink);text-align:right}
+.nicks{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 6px}
+.nick{padding:7px 15px;border-radius:30px;font:500 14px/1 var(--body);border:1px solid color-mix(in srgb,var(--gold) 70%,transparent);color:var(--accent);background:color-mix(in srgb,var(--gold) 9%,transparent)}
+.nick.fav{background:var(--gold-grad);color:#2a0f2e;border-color:transparent;font-weight:600}
+.identity{max-width:760px;margin:34px auto 0;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:30px 34px;box-shadow:var(--shadow)}
+.identity h3{font:600 34px/1.1 var(--display);margin:0 0 14px;text-align:center}
+.identity table{width:100%;border-collapse:collapse}
+.identity th,.identity td{padding:13px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.identity tr:last-child th,.identity tr:last-child td{border-bottom:0}
+.identity th{width:42%;font:500 11.5px/1.6 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-ink)}
+.identity td{font:600 21px/1.35 var(--display)}
+
+/* tabs & chips */
+.tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;max-width:900px;margin:0 auto 30px;padding:6px;border-radius:40px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);width:fit-content}
+.tab{border:0;background:none;color:var(--muted);font:500 13px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;padding:14px 20px;border-radius:30px;cursor:pointer;transition:.25s}
+.tab.is-on{background:linear-gradient(135deg,var(--wine),var(--wine-2));color:#fff;box-shadow:0 8px 16px -8px rgba(90,26,71,.7)}
+body.dark .tab.is-on{background:var(--gold-grad);color:#2a0f2e}
+.tab-panel[hidden]{display:none}
+.tab-panel{animation:pageIn .5s both}
+.panel-note{max-width:900px;margin:0 auto 18px;text-align:center;color:var(--muted);font-weight:300;font-size:15.5px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:900px;margin:0 auto 26px}
+.chip{border:1px solid color-mix(in srgb,var(--gold) 70%,transparent);background:transparent;color:var(--accent);font:500 13px/1 var(--body);letter-spacing:.06em;padding:11px 17px;border-radius:30px;cursor:pointer;transition:.25s}
+.chip.is-on{background:var(--gold-grad);color:#2a0f2e;border-color:transparent;font-weight:600}
+.mini-btn{border:1px solid color-mix(in srgb,var(--gold) 75%,transparent);background:transparent;color:var(--accent);font:500 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;padding:11px 18px;border-radius:30px;cursor:pointer;transition:.25s}
+.mini-btn:hover{background:color-mix(in srgb,var(--gold) 16%,transparent)}
+.act{display:flex;gap:8px;margin-top:16px;justify-content:flex-start}
+.dua-card .act,.arabic-card .act{justify-content:center}
+
+/* songs */
+.song-list{display:grid;gap:22px;max-width:760px;margin:0 auto}
+.song-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:38px 36px 30px;box-shadow:var(--shadow);overflow:hidden}
+.song-card:before{content:'♪';position:absolute;right:26px;top:14px;font-size:44px;color:var(--gold);opacity:.35}
+.song-card small{display:block;font:500 11px/1.4 var(--body);letter-spacing:.26em;color:var(--gold-ink)}
+.song-card h3{font:600 clamp(30px,4.5vw,40px)/1.1 var(--display);margin:10px 0 4px;color:var(--accent);padding-right:40px}
+.song-sub{margin:0 0 20px;font:italic 500 20px var(--display);color:var(--rose)}
+.part{margin:0 0 20px;padding-left:18px;border-left:2px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+.part b{display:block;font:500 11px/1.4 var(--body);letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.part p{margin:0;font:500 21px/1.75 var(--display);color:var(--ink)}
+.part.chorus{border-left-color:var(--rose);background:linear-gradient(90deg,color-mix(in srgb,var(--rose) 9%,transparent),transparent);padding:12px 12px 12px 18px;border-radius:0 14px 14px 0}
+.part.chorus p{font-style:italic}
+
+/* messages */
+.msg-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:900px;margin:0 auto}
+.msg-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 26px 22px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.msg-card .tag{align-self:flex-start;font:500 10.5px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;padding:7px 12px;border-radius:20px;background:color-mix(in srgb,var(--rose) 14%,transparent);color:var(--accent);margin-bottom:14px}
+.msg-card .ha{margin:0 0 12px;font:600 21px/1.55 var(--display)}
+.msg-card .en{margin:0;font-size:15px;font-weight:300;color:var(--muted);line-height:1.65;padding-top:12px;border-top:1px dashed var(--line)}
+.msg-card .act{margin-top:auto;padding-top:16px}
+
+/* Arabic words */
+.arabic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:980px;margin:0 auto}
+.arabic-card{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 18px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center}
+.arabic-card .ar{font:700 34px/1.9 var(--arabic);color:var(--accent);direction:rtl}
+.arabic-card .tr{font:italic 500 19px var(--display);color:var(--rose)}
+.arabic-card p{margin:8px 0 2px;font-size:15px;font-weight:400}
+.arabic-card span{font-size:14px;color:var(--muted);font-weight:300}
+.arabic-card .act{margin-top:auto;padding-top:14px}
+
+/* duas list */
+.dua-card .dua-ar{font-size:32px}
+.dua-card .act{margin-top:18px}
+
+/* music */
+.track-list{display:grid;gap:14px;max-width:900px;margin:24px auto}
+.track{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:var(--shadow)}
+.track-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.track-top b{font:600 22px/1.2 var(--display);overflow-wrap:anywhere}
+.track audio{width:100%}
+.day-del.static{position:static;flex-shrink:0}
+
+@media(max-width:760px){
+  .facts{max-width:none}.facts dd{font-size:20px}
+  .identity{padding:24px 18px;margin-top:22px}.identity h3{font-size:30px}.identity th{width:40%;font-size:10.5px;letter-spacing:.12em}.identity td{font-size:19px}
+  .tabs{width:100%;border-radius:26px;gap:4px;padding:5px}.tab{flex:1;padding:13px 6px;font-size:11px;letter-spacing:.08em;text-align:center}
+  .chips{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin-left:-16px;margin-right:-16px;padding:2px 16px 8px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}.chip{flex-shrink:0}
+  .song-card{padding:32px 22px 24px;border-radius:22px}.part p{font-size:20px}
+  .msg-list{grid-template-columns:1fr;gap:14px}.msg-card{padding:24px 20px 20px}
+  .arabic-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.arabic-card{padding:20px 10px 16px}.arabic-card .ar{font-size:27px}
+  .arabic-card .act{flex-direction:column;align-items:stretch;width:100%}
+}
+@media(min-width:761px) and (max-width:1000px){.arabic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.ar-in{display:inline-block;white-space:nowrap;font:700 24px/1.4 var(--arabic);color:var(--accent);margin-left:6px}
+
+/* v7: ten nav items must stay on one line */
+.topbar nav{gap:0;flex-wrap:nowrap}
+.topbar nav a{white-space:nowrap;font-size:12px;letter-spacing:.1em;padding:11px 10px}
+.topbar .brand{flex-shrink:0;margin-right:12px}
+@media(min-width:761px) and (max-width:1180px){.topbar nav a{font-size:10.5px;letter-spacing:.05em;padding:10px 6px}.brand{font-size:19px;letter-spacing:.18em}.brand small{display:none}}

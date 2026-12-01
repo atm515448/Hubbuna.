@@ -52,14 +52,14 @@ const starterJokes=[
 const storyFoundations=[
 {date:'THE NAMES',title:'Abdussalam & Khadijah',text:'This space was made for Abdussalam Tahir and Khadijah Lawal. Two names held here with care — and a story that should be told truthfully, in their own words.'},
 {date:'THE NAMES WE KEEP',title:'Abu Abdullah & Ummu Abdullah',text:'Abdussalam is known here as Abu Abdullah (أبو عبد الله), and Khadijah as Ummu Abdullah (أم عبد الله). These are the names and identities chosen for this little world.'},
-{date:'A SPECIAL NAME',title:'Kaunata ❤️',text:'A loving nickname for Khadijah: Kaunata. A small word can carry affection, warmth and a reminder that someone is thought of.'},
+{date:'THE NICKNAMES',title:'Habiby & Habibaty ❤️',text:'He is Habiby to her. She is Habibaty to him — his favourite name for her — and also Kaunata, Masoyiyata, Gimbiyata, Hajiyata and My Queen. A small word can carry affection, warmth and a reminder that someone is thought of.'},
 {date:'WHAT THIS SPACE HOLDS',title:'Words, laughter and memories',text:'HUBBUNA keeps love notes, Hausa humour, photographs, duas and personal memories together. The moments saved here should be real and meaningful to both of you.'},
 {date:'THE VALUES',title:'Respect, patience and sincerity',text:'A lasting bond needs more than sweet words. It needs honesty, good character, listening, patience, mercy and respect — especially when days are difficult.'},
 {date:'THE HOPE',title:'Our Love, Our Prayers, Our Future',text:'The future is not something this app can predict. It is a hope to approach with sincere intentions, dua, wise choices and trust in Allah.'}
 ];
 const poems=[
 {title:'Addu’ar Alheri',tag:'HAUSA',text:'Allah Ya sa alheri ya zama jagora,\nYa sa gaskiya ta zama haske,\nIdan hanya ta yi tsawo, mu tuna da addu’a,\nDomin abin da aka nema da alheri ya fi dadin zuciya.'},
-{title:'Kaunata',tag:'HAUSA',text:'Ba wai kalma kawai ba ce,\nSuna ne mai dauke da kulawa,\nMurmushi ya zama kamar safiya,\nAllah Ya kiyaye ki cikin rahama.'},
+{title:'Habibaty',tag:'HAUSA',text:'Ba wai kalma kawai ba ce,\nSuna ne mai dauke da kulawa,\nMurmushi ya zama kamar safiya,\nAllah Ya kiyaye ki cikin rahama.'},
 {title:'A Quiet Prayer',tag:'ENGLISH',text:'May peace find you in the morning,\nMay courage stay when days are long,\nMay every step be guided by goodness,\nAnd may your heart remain strong.'},
 {title:'Abu Abdullah',tag:'HAUSA',text:'Aiki da gaskiya su zama ado,\nHakuri ya zama abokin tafiya,\nBa alkawari da baki kadai ba,\nSai kyakkyawan hali a kowace rana.'},
 {title:'Makoma',tag:'HAUSA',text:'Gobe a hannun Allah take,\nMu yi kokari, mu yi addu’a,\nMu zabi alheri a yau,\nMu bar sakamako ga Mahalicci.'}
@@ -239,3 +239,74 @@ document.addEventListener('visibilitychange',()=>{
 });
 updatePinUI();
 if(pinSet())openLock('unlock');
+
+
+/* ==========================================================
+   v7: tabs · chips · songs · love messages · Arabic · duas · music
+   ========================================================== */
+document.querySelectorAll('.tabs').forEach(group=>{
+  const btns=[...group.querySelectorAll('.tab')];
+  group.addEventListener('click',e=>{
+    const b=e.target.closest('.tab');if(!b)return;
+    btns.forEach(x=>{const on=x===b;x.classList.toggle('is-on',on);const p=$(x.dataset.tab);if(p)p.hidden=!on});
+  });
+});
+function makeChips(id,cats,onPick){
+  const el=$(id);el.innerHTML=cats.map((c,i)=>`<button class="chip${i?'':' is-on'}" data-f="${c[0]}">${c[1]}</button>`).join('');
+  el.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;el.querySelectorAll('.chip').forEach(x=>x.classList.toggle('is-on',x===b));onPick(b.dataset.f)});
+}
+const nl2br=s=>escapeHTML(s).replace(/\n/g,'<br>');
+const copyBtns=text=>`<div class="act"><button class="mini-btn" data-copy="${escapeHTML(text)}">Copy</button>${navigator.share?`<button class="mini-btn" data-share="${escapeHTML(text)}">Share</button>`:''}</div>`;
+async function copyText(t){try{await navigator.clipboard.writeText(t)}catch{const x=document.createElement('textarea');x.value=t;document.body.append(x);x.select();document.execCommand('copy');x.remove()}toast('Copied ❤️')}
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-copy]');if(c)return copyText(c.dataset.copy);
+  const s=e.target.closest('[data-share]');if(s)navigator.share({text:s.dataset.share}).catch(()=>{});
+});
+
+/* Songs */
+function renderSongs(){
+  $('songList').innerHTML=SONGS.map(s=>{
+    const full=s.title+'\n\n'+s.parts.map(p=>p[0]+'\n'+p[1]).join('\n\n');
+    return `<article class="song-card"><small>${escapeHTML(s.lang)}</small><h3>${escapeHTML(s.title)}</h3><p class="song-sub">${escapeHTML(s.sub)}</p>${s.parts.map(p=>`<div class="part${/Chorus|Amsa/.test(p[0])?' chorus':''}"><b>${escapeHTML(p[0])}</b><p>${nl2br(p[1])}</p></div>`).join('')}${copyBtns(full)}</article>`;
+  }).join('');
+}
+/* Love messages */
+function renderMessages(f='all'){
+  const to={her:'For Habibaty',him:'For Habiby',both:'For both of us'};
+  $('msgList').innerHTML=MESSAGES.filter(m=>f==='all'||m.cat===f).map(m=>`<article class="msg-card"><span class="tag">${to[m.to]}</span><p class="ha">${escapeHTML(m.ha)}</p><p class="en">${escapeHTML(m.en)}</p>${copyBtns(m.ha+'\n\n'+m.en)}</article>`).join('')||'<div class="empty-note"><b>Nothing here yet</b></div>';
+}
+makeChips('msgChips',MSG_CATS,renderMessages);
+/* Arabic words */
+$('arabicList').innerHTML=ARABIC.map(x=>`<article class="arabic-card"><div class="ar">${x[0]}</div><div class="tr">${escapeHTML(x[1])}</div><p>${escapeHTML(x[2])}</p><span>${escapeHTML(x[3])}</span>${copyBtns(x[0]+'\n'+x[1]+' — '+x[2]+' / '+x[3])}</article>`).join('');
+/* Duas */
+function renderDuas(f='all'){
+  $('duaList').innerHTML=DUAS.filter(d=>f==='all'||d.cat===f).map(d=>`<article class="dua-card"><div class="dua-ar">${d.ar}</div><p>${escapeHTML(d.en)} <b>(${escapeHTML(d.src.toUpperCase())})</b></p><span>${escapeHTML(d.ha)}</span>${copyBtns(d.ar+'\n'+d.en+'\n'+d.ha+' ('+d.src+')')}</article>`).join('');
+}
+makeChips('duaChips',DUA_CATS,renderDuas);
+renderSongs();renderMessages();renderDuas();
+
+/* ---------- My music (stored on this device) ---------- */
+let mdbPromise;
+function mdb(){if(mdbPromise)return mdbPromise;mdbPromise=new Promise((res,rej)=>{const r=indexedDB.open('HUBBUNA_Music',1);r.onupgradeneeded=()=>r.result.createObjectStore('tracks',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});return mdbPromise}
+const mreq=(mode,fn)=>mdb().then(d=>new Promise((res,rej)=>{const r=fn(d.transaction('tracks',mode).objectStore('tracks'));r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+async function renderTracks(){
+  try{
+    const items=(await mreq('readonly',s=>s.getAll())).sort((a,b)=>(a.added||'').localeCompare(b.added||''));
+    $('trackList').innerHTML='';
+    if(!items.length){$('trackList').innerHTML='<div class="empty-note"><b>No music yet</b><p>Add a song you both love and it will play here, even offline.</p></div>';return}
+    for(const t of items){
+      const d=document.createElement('article');d.className='track';
+      d.innerHTML=`<div class="track-top"><b>${escapeHTML(t.name)}</b><button class="day-del static" aria-label="Delete song">×</button></div><audio controls preload="none"></audio>`;
+      d.querySelector('audio').src=URL.createObjectURL(t.blob);
+      d.querySelector('button').onclick=async()=>{if(!confirm('Remove this song from the app?'))return;await mreq('readwrite',s=>s.delete(t.id));renderTracks();toast('Song removed')};
+      $('trackList').append(d);
+    }
+  }catch(err){console.error(err);$('trackList').innerHTML='<div class="empty-note"><b>Music storage is unavailable in this browser</b></div>'}
+}
+$('musicInput').addEventListener('change',async e=>{
+  let n=0;
+  for(const f of e.target.files){if(!f.type.startsWith('audio'))continue;await mreq('readwrite',s=>s.put({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),name:f.name.replace(/\.[^.]+$/,''),blob:f,added:new Date().toISOString()}));n++}
+  e.target.value='';renderTracks();toast(n?`${n} song${n===1?'':'s'} added 🎵`:'Please choose audio files');
+});
+$('trackList').addEventListener('play',e=>{document.querySelectorAll('#trackList audio').forEach(a=>{if(a!==e.target)a.pause()})},true);
+renderTracks();
