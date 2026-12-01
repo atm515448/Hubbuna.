@@ -12,7 +12,7 @@
   --shadow:0 1px 0 #fff inset,0 18px 45px -18px rgba(90,26,71,.28),0 2px 8px rgba(90,26,71,.05);
   --shadow-lg:0 30px 70px -25px rgba(90,26,71,.45);
   --radius:26px;
-  --display:'Cormorant Garamond','Palatino Linotype',Georgia,serif;
+  --display:'Cormorant Garamond','Amiri','Palatino Linotype',Georgia,serif;
   --body:'Jost','Segoe UI',system-ui,-apple-system,sans-serif;
   --script:'Pinyon Script','Snell Roundhand',cursive;
   --arabic:'Amiri','Scheherazade New',serif;
@@ -568,3 +568,10 @@ body.dark .tab.is-on{background:var(--gold-grad);color:#2a0f2e}
   .love-story .sign{font-size:28px}
   .v-nav{top:auto;bottom:100px;transform:none}.viewer figcaption{flex-direction:column}.viewer img{max-height:60vh}
 }
+
+
+/* v9: language button */
+.lang-btn{order:2;border:1px solid color-mix(in srgb,var(--gold) 70%,transparent);background:transparent;color:var(--accent);font:500 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;padding:11px 16px;border-radius:30px;cursor:pointer;margin-left:10px;transition:.25s}
+.lang-btn:hover{background:color-mix(in srgb,var(--gold) 16%,transparent)}
+.topbar nav{order:1}
+@media(max-width:760px){.lang-btn{margin-left:auto;margin-right:10px;padding:0 16px;height:46px;order:1}.menu-btn{order:2}.topbar nav{order:3}}

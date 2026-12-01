@@ -87,3 +87,31 @@ const DUAS=[
 {cat:'general',ar:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",en:"Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.",ha:"Ya Ubangijinmu, Ka ba mu alheri a duniya da alheri a lahira, Ka kare mu daga azabar wuta.",src:"Qur’an 2:201"}
 ];
 const DUA_CATS=[['all','All'],['protection','Protection'],['health','Health'],['knowledge','Knowledge'],['provision','Provision'],['family','Family'],['general','General']];
+
+/* ---- more songs (v9) ---- */
+SONGS.push(
+{title:"SAFIYAR RANA",sub:"Wakar barka da safiya",lang:"HAUSA",parts:[
+ ["Baiti na 1","Da asuba na buɗe ido, sunanki ya zo a raina,\nNa ɗaga hannu na roƙi Allah Ya ba ki ranar alheri,\nRana ta fito, haske ya cika duniya,\nAmma murmushinki ya fi rana haske."],
+ ["Amsa-amo","Barka da safiya, Habibaty,\nAllah Ya ba ki rana mai daɗi,\nBarka da safiya, masoyiyata,\nZuciyata na tare da ke."],
+ ["Baiti na 2","Idan kin ci abinci, Allah Ya sa ya zama lafiya,\nIdan kin yi aiki, Allah Ya sa ya zama albarka,\nIdan kin yi tafiya, Allah Ya kiyaye ki,\nIna jiran saƙonki kamar mai jiran ruwan sama."]]},
+{title:"KEWARKI",sub:"Idan zuciya ta yi nisa",lang:"HAUSA",parts:[
+ ["Baiti na 1","Ina zaune ina kallon wayar nan,\nIna jiran sunanki ya bayyana,\nKewarki ta cika ɗakina, ta cika zuciyata,\nAmma na san Allah na kula da ke."],
+ ["Amsa-amo","Na yi kewarki, na yi kewarki,\nKowace rana ina tunaninki,\nAllah Ya haɗa mu da wuri,\nA cikin alheri da farin ciki."],
+ ["Baiti na 2","Idan dare ya yi, taurari suna haskawa,\nSai in tuna idanunki masu nutsuwa,\nIna yi addu'a kafin barci, ina addu'a bayan tashi,\nSunanki ne farkon da nake ambata."]]},
+{title:"ADDU'AR DARE",sub:"Waƙar kwanciya barci",lang:"HAUSA",parts:[
+ ["Baiti na 1","Dare ya yi, Habibaty, ki huta,\nAllah Ya ba ki barci mai daɗi,\nKi karanta addu'ar kwanciya, ki rufe idanu,\nMala'iku su tsare ki har asuba."],
+ ["Amsa-amo","Sai da safe, masoyiyata,\nAllah Ya kiyaye ki cikin dare,\nKi yi mafarki mai kyau,\nKi tashi lafiya da murmushi."],
+ ["Baiti na 2","Duk damuwar yau ta zama jiya,\nGobe sabuwar rana ce ta alheri,\nIna miki addu'a daga nesa,\nZuciyata na tare da ke."]]},
+{title:"GODIYA GAREKI",sub:"Waƙar godiya",lang:"HAUSA",parts:[
+ ["Baiti na 1","Na gode da haƙurinki, na gode da kulawarki,\nNa gode da kalmominki masu taushi,\nDuk lokacin da na gaji, kina ba ni ƙarfi,\nKe ce kyautar da Allah Ya ba ni."],
+ ["Amsa-amo","Godiya, godiya, Habibaty,\nAllah Ya saka miki da alheri,\nYa ƙara miki lafiya da nutsuwa,\nYa cika miki duk wani buri."],
+ ["Baiti na 2","Ba na iya biyan alherinki,\nAmma ina yi miki addu'a kowace safiya,\nAllah wanda Ya sa ki a rayuwata\nShi ne zai saka miki fiye da yadda nake iyawa."]]},
+{title:"MY QUEEN",sub:"English verses, Hausa line",lang:"ENGLISH · HAUSA",parts:[
+ ["Verse 1","You walk into my thoughts like morning light,\nSoft and sure, without a sound,\nI never asked for a crown to give,\nYet my heart already knew where to place it."],
+ ["Chorus","My queen, my Habibaty,\nSarauniyata, ke ce zuciyata,\nThrough every season, every prayer,\nI will keep you in my care."],
+ ["Verse 2","If the world grows loud and the road grows long,\nI will remember your gentle voice,\nAnd I will whisper to the One above,\n“Keep her safe, and make her smile.”"]]},
+{title:"HABIBATY · حَبِيبَتِي",sub:"Kalmomin Larabci da Hausa",lang:"ARABIC · HAUSA",parts:[
+ ["Baiti na 1","حَبِيبَتِي، أُحِبُّكِ فِي اللَّهِ\nHabibaty, ina ƙaunarki saboda Allah\nقُرَّةُ عَيْنِي\nKe ce sanyin idona"],
+ ["Amsa-amo","يَا حَبِيبَتِي، يَا قَلْبِي\nHabibaty, ya zuciyata\nجَمَعَنَا اللَّهُ عَلَى الْخَيْرِ\nAllah Ya haɗa mu a cikin alheri"],
+ ["Baiti na 2","اشْتَقْتُ إِلَيْكِ\nNa yi kewarki\nحَفِظَكِ اللَّهُ\nAllah Ya kiyaye ki"]]}
+);

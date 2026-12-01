@@ -223,12 +223,13 @@ document.addEventListener('click',e=>{
 });
 
 /* Songs */
-function renderSongs(){
-  $('songList').innerHTML=SONGS.map(s=>{
+function renderSongs(f='all'){
+  $('songList').innerHTML=SONGS.filter(s=>f==='all'||s.lang.includes(f)).map(s=>{
     const full=s.title+'\n\n'+s.parts.map(p=>p[0]+'\n'+p[1]).join('\n\n');
     return `<article class="song-card"><small>${escapeHTML(s.lang)}</small><h3>${escapeHTML(s.title)}</h3><p class="song-sub">${escapeHTML(s.sub)}</p>${s.parts.map(p=>`<div class="part${/Chorus|Amsa/.test(p[0])?' chorus':''}"><b>${escapeHTML(p[0])}</b><p>${nl2br(p[1])}</p></div>`).join('')}${copyBtns(full)}</article>`;
   }).join('');
 }
+makeChips('songChips',[['all','All'],['HAUSA','Hausa'],['ENGLISH','English'],['ARABIC','Arabic']],renderSongs);
 /* Love messages */
 function renderMessages(f='all'){
   const to={her:'For Habibaty',him:'For Habiby',both:'For both of us'};
