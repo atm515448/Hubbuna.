@@ -342,3 +342,76 @@ footer small{color:#cdb4c4;letter-spacing:.08em;font-size:13px}
   body.dark .mobile-dock a.active{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#2a0f2e}
   .toast{bottom:104px;max-width:calc(100% - 32px);text-align:center}
 }
+
+
+/* ==========================================================
+   v6: Our Days · Settings cards · PIN lock
+   ========================================================== */
+/* next special day band (home) */
+.next-band{display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;margin:0 auto 38px;padding:14px 28px;border-radius:40px;text-decoration:none;
+  background:var(--card);border:1px solid var(--gold);box-shadow:var(--shadow);transition:.3s}
+.next-band:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.next-band span{font:500 11px/1 var(--body);letter-spacing:.26em;color:var(--gold-ink)}
+.next-band b{font:600 24px/1 var(--display);color:var(--accent)}
+.next-band em{font:italic 500 21px/1 var(--display);color:var(--rose)}
+#nextDay{text-align:center}
+
+/* days */
+.days-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:980px;margin:0 auto 10px}
+.day-card{position:relative;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px 20px 24px;box-shadow:var(--shadow);transition:.35s cubic-bezier(.2,.8,.2,1)}
+.day-card:before{content:'';position:absolute;inset:8px;border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);border-radius:17px;pointer-events:none}
+.day-card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.day-card.is-today{background:linear-gradient(160deg,#fff7e3,var(--card))}
+body.dark .day-card.is-today{background:linear-gradient(160deg,#3a2438,var(--card))}
+.day-card small{display:block;font:500 10.5px/1.4 var(--body);letter-spacing:.24em;text-transform:uppercase;color:var(--gold-ink)}
+.day-card h3{font:600 26px/1.15 var(--display);margin:8px 0 6px;overflow-wrap:anywhere}
+.day-num{font:500 76px/1 var(--display);color:var(--accent);margin-top:6px}
+.day-label{font:italic 500 21px/1.2 var(--display);color:var(--rose)}
+.day-card p{margin:12px 0 0;color:var(--muted);font-size:14px;font-weight:300}
+.day-del{position:absolute;right:16px;top:14px;z-index:2;border:0;background:var(--soft);color:var(--muted);width:30px;height:30px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer}
+.empty-note{grid-column:1/-1;text-align:center;padding:34px 24px;border:1px dashed var(--gold);border-radius:22px;background:var(--soft)}
+.empty-note b{font:600 26px var(--display);color:var(--accent)}
+.empty-note p{margin:6px 0 0;color:var(--muted);font-weight:300}
+.form-card label.check{display:flex;align-items:center;gap:12px;text-transform:none;letter-spacing:.02em;font:400 16px var(--body);color:var(--ink);margin:20px 0 0}
+.form-card label.check input{width:22px;height:22px;accent-color:var(--wine-2);padding:0}
+
+/* settings */
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:900px;margin:0 auto}
+.set-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.set-card.wide{grid-column:1/-1}
+.set-card h3{font:600 28px/1.1 var(--display);margin:0}
+.set-card p{margin:0 0 6px;color:var(--muted);font-weight:300;font-size:15.5px}
+.set-card .button-row{justify-content:flex-start}
+.set-card button[hidden]{display:none}
+
+/* lock screen */
+.lock{position:fixed;inset:0;z-index:200;display:none;place-items:center;padding:20px;color:#fff;text-align:center;
+  background:radial-gradient(600px 400px at 80% 0,rgba(232,209,153,.18),transparent 60%),var(--star),linear-gradient(160deg,#1d0824,#4a1440 55%,#7e2a63)}
+.lock.show,.is-locked .lock{display:grid}
+.lock-inner{width:min(340px,100%)}
+.lock-mark{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font:700 46px/1 var(--arabic);color:var(--gold-2);
+  background:radial-gradient(circle at 30% 25%,var(--wine-2),var(--wine-deep));box-shadow:0 0 0 1px var(--gold),0 0 0 6px rgba(36,12,41,.9),0 0 0 7px rgba(198,161,91,.6)}
+.lock h2{font:600 36px/1.1 var(--display);margin:10px 0 4px}
+.lock p{margin:0;min-height:26px;font:italic 500 19px var(--display);color:var(--blush)}
+.pin-dots{display:flex;gap:16px;justify-content:center;margin:22px 0 26px}
+.pin-dots i{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--gold-2);transition:.2s}
+.pin-dots i.on{background:var(--gold-grad);border-color:transparent;transform:scale(1.15)}
+.pin-dots.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;justify-items:center}
+.keypad button{width:74px;height:74px;border-radius:50%;border:1px solid rgba(232,209,153,.5);background:rgba(255,255,255,.07);color:#fff;font:500 32px/1 var(--display);cursor:pointer;transition:.15s}
+.keypad button:active{background:var(--gold-grad);color:#2a0f2e;transform:scale(.93)}
+.keypad #lockBack,.keypad #lockCancel{font:500 22px var(--body);border-color:transparent;background:none}
+.keypad .k-empty{visibility:hidden}
+
+@media(max-width:760px){
+  .days-grid{grid-template-columns:1fr;gap:14px}
+  .settings-grid{grid-template-columns:1fr}.set-card{padding:24px 20px}
+  .set-card .button-row{flex-direction:column;align-items:stretch;width:100%}.set-card>button{width:100%}
+  .next-band{padding:14px 20px;margin-bottom:28px}.next-band b{font-size:22px}
+  .keypad button{width:70px;height:70px}
+}
+@media(min-width:761px) and (max-width:1100px){.topbar nav a{padding:10px 6px;font-size:10.5px}.days-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* lining numerals so digits are easy to read (PIN keypad, day counts) */
+.keypad button,.day-num,.next-band em,.hero h1,.profile-card h3{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}

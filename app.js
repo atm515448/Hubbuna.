@@ -5,7 +5,7 @@ const escapeHTML = (s='') => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<
 function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600);}
 $('menuBtn').addEventListener('click',()=>$('mainNav').classList.toggle('open'));
 function showPage(page, updateHash=true){
-  const valid=['home','us','story','letters','funny','poems','gallery','duas','more'];
+  const valid=['home','us','story','days','letters','funny','poems','gallery','duas','more'];
   if(!valid.includes(page)) page='home';
   document.querySelectorAll('.app-page').forEach(el=>el.classList.toggle('is-active',el.dataset.page===page));
   document.querySelectorAll('[data-route]').forEach(a=>a.classList.toggle('active',a.dataset.route===page));
@@ -82,8 +82,8 @@ $('exportPhotos').onclick=async()=>{const items=await photoAll();const packed=[]
 $('importPhotos').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const arr=JSON.parse(await f.text());for(const x of arr){const blob=await (await fetch(x.data)).blob();await photoPut({id:x.id||String(Date.now()+Math.random()),name:x.name,blob})}renderPhotos();toast('Photo backup restored')}catch{toast('Could not read that backup file')}e.target.value=''});
 function blobToData(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(blob)})}
 function download(content,name,type){const a=document.createElement('a');const url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
-$('exportData').onclick=()=>download(JSON.stringify({memories:read('hb_memories'),letters:read('hb_letters'),jokes:read('hb_jokes')},null,2),'hubbuna-text-backup.json','application/json');
-$('clearData').onclick=()=>{if(confirm('Clear saved memories, letters and custom stories from this browser? Photos will not be deleted.')){['hb_memories','hb_letters','hb_jokes'].forEach(k=>localStorage.removeItem(k));renderMemories();renderLetters();renderJokes();toast('Text data cleared')}};
+$('exportData').onclick=()=>download(JSON.stringify({memories:read('hb_memories'),letters:read('hb_letters'),jokes:read('hb_jokes'),days:read('hb_days')},null,2),'hubbuna-text-backup.json','application/json');
+$('clearData').onclick=()=>{if(confirm('Clear saved memories, letters and custom stories from this browser? Photos will not be deleted.')){['hb_memories','hb_letters','hb_jokes','hb_days'].forEach(k=>localStorage.removeItem(k));renderMemories();renderLetters();renderJokes();renderDays();toast('Text data cleared')}};
 $('themeToggle').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('hb_theme',document.body.classList.contains('dark')?'dark':'light');toast(document.body.classList.contains('dark')?'Night mode 🌙':'Day mode ☀️')};
 if(localStorage.getItem('hb_theme')==='dark')document.body.classList.add('dark');
 renderMemories();renderLetters();renderJokes();renderPoems();renderPhotos();
@@ -93,7 +93,7 @@ let deferredInstallPrompt=null;
 const overlay=$('installOverlay');
 function isStandalone(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}
 function closeInstall(){overlay.classList.remove('show');overlay.setAttribute('aria-hidden','true')}
-function showInstall(){if(isStandalone()||localStorage.getItem('hb_install_dismissed')==='yes')return;overlay.classList.add('show');overlay.setAttribute('aria-hidden','false')}
+function showInstall(){if(document.documentElement.classList.contains('is-locked'))return;if(isStandalone()||localStorage.getItem('hb_install_dismissed')==='yes')return;overlay.classList.add('show');overlay.setAttribute('aria-hidden','false')}
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredInstallPrompt=event;$('installHelp').textContent='Tap Install Now to add HUBBUNA to your device.';});
 window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;closeInstall();localStorage.setItem('hb_install_dismissed','yes');toast('HUBBUNA installed successfully ❤️')});
 $('installNow').addEventListener('click',async()=>{if(deferredInstallPrompt){deferredInstallPrompt.prompt();const choice=await deferredInstallPrompt.userChoice;if(choice.outcome==='accepted'){localStorage.setItem('hb_install_dismissed','yes');closeInstall()}deferredInstallPrompt=null;}else{$('installHelp').textContent='On Android Chrome: tap ⋮ (three dots), then “Install app” or “Add to Home screen”. If you do not see it, make sure you are using the published HTTPS website.';toast('Use your browser menu to add HUBBUNA to Home screen.')}});
@@ -102,3 +102,140 @@ $('closeInstall').onclick=()=>{localStorage.setItem('hb_install_dismissed','yes'
 overlay.addEventListener('click',e=>{if(e.target===overlay){localStorage.setItem('hb_install_dismissed','yes');closeInstall()}});
 if(!isStandalone()&&localStorage.getItem('hb_install_dismissed')!=='yes'){setTimeout(showInstall,1800)}
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('Service worker registration failed',err)));
+
+
+/* ==========================================================
+   v6: Our Days (countdowns) · Backup everything · PIN lock
+   ========================================================== */
+const DAY_MS=864e5;
+const todayStart=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const parseLocalDate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+function dayInfo(ev){
+  const today=todayStart(),base=parseLocalDate(ev.date);
+  if(ev.yearly){
+    let next=new Date(today.getFullYear(),base.getMonth(),base.getDate());
+    if(next<today)next=new Date(today.getFullYear()+1,base.getMonth(),base.getDate());
+    return {diff:Math.round((next-today)/DAY_MS),years:next.getFullYear()-base.getFullYear(),past:false};
+  }
+  const diff=Math.round((base-today)/DAY_MS);
+  return {diff:Math.abs(diff),years:0,past:diff<0,today:diff===0};
+}
+const dayText=(info)=>info.past?`${info.diff} day${info.diff===1?'':'s'} ago`:(info.diff===0?'Today 🎉':(info.diff===1?'Tomorrow':`${info.diff} days to go`));
+const fmtDate=s=>parseLocalDate(s).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});
+function sortedDays(){
+  return read('hb_days').map((e,i)=>({...e,i,info:dayInfo(e)})).sort((a,b)=>(a.info.past-b.info.past)||(a.info.past?a.info.diff-b.info.diff:a.info.diff-b.info.diff));
+}
+function renderDays(){
+  const items=sortedDays();
+  $('daysList').innerHTML=items.length?items.map(x=>{
+    const big=x.info.past?x.info.diff:(x.info.diff===0?'🎉':x.info.diff);
+    const label=x.info.past?`day${x.info.diff===1?'':'s'} ago`:(x.info.diff===0?'Today!':`day${x.info.diff===1?'':'s'} to go`);
+    const sub=x.yearly&&x.info.years>0?`${x.info.years} year${x.info.years===1?'':'s'} · every year`:(x.yearly?'every year':'one time');
+    return `<article class="day-card${x.info.diff===0&&!x.info.past?' is-today':''}"><button class="day-del" data-i="${x.i}" aria-label="Delete this day">×</button><small>${escapeHTML(sub)}</small><h3>${escapeHTML(x.title)}</h3><div class="day-num">${big}</div><div class="day-label">${label}</div><p>${escapeHTML(fmtDate(x.date))}</p></article>`;
+  }).join(''):'<div class="empty-note"><b>No special days yet</b><p>Add the first real date below — an anniversary, a birthday, or a day you are waiting for.</p></div>';
+  renderNextDay();
+}
+function renderNextDay(){
+  const up=sortedDays().filter(x=>!x.info.past)[0];
+  $('nextDay').innerHTML=up?`<a class="next-band" href="#days" data-route="days"><span>NEXT SPECIAL DAY</span><b>${escapeHTML(up.title)}</b><em>${dayText(up.info)}</em></a>`:'';
+  $('nextDay').querySelectorAll('[data-route]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showPage(a.dataset.route)}));
+}
+$('dayForm').addEventListener('submit',e=>{e.preventDefault();const a=read('hb_days');a.push({title:$('dayTitle').value.trim(),date:$('dayDate').value,yearly:$('dayYearly').checked});write('hb_days',a);e.target.reset();$('dayYearly').checked=true;renderDays();toast('Special day saved ❤️')});
+$('daysList').addEventListener('click',e=>{const b=e.target.closest('.day-del');if(!b)return;if(!confirm('Delete this special day?'))return;const a=read('hb_days');a.splice(Number(b.dataset.i),1);write('hb_days',a);renderDays();toast('Day removed')});
+renderDays();
+
+/* ---------- Backup everything ---------- */
+const ymd=d=>d.toISOString().slice(0,10);
+function updateBackupInfo(){
+  const t=Number(localStorage.getItem('hb_last_backup'))||0;
+  $('backupInfo').textContent=t?`Last backup: ${new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})}. One file holds memories, letters, stories, special days and photos.`:'No backup yet. One file holds your memories, letters, stories, special days and photos.';
+}
+$('backupAll').onclick=async()=>{
+  try{
+    const photos=[];for(const x of await photoAll())photos.push({id:x.id,name:x.name,type:x.blob.type,data:await blobToData(x.blob)});
+    const data={app:'HUBBUNA',version:6,created:new Date().toISOString(),memories:read('hb_memories'),letters:read('hb_letters'),jokes:read('hb_jokes'),days:read('hb_days'),photos};
+    download(JSON.stringify(data),`hubbuna-backup-${ymd(new Date())}.json`,'application/json');
+    localStorage.setItem('hb_last_backup',String(Date.now()));updateBackupInfo();toast(`Backup saved (${photos.length} photo${photos.length===1?'':'s'}) ❤️`);
+  }catch(err){console.error(err);toast('Could not create the backup')}
+};
+function mergeList(cur,inc,keyFn){const seen=new Set(cur.map(keyFn));return [...cur,...inc.filter(x=>x&&!seen.has(keyFn(x)))]}
+$('restoreAll').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{
+    const d=JSON.parse(await f.text());
+    if(d.app!=='HUBBUNA')throw new Error('not a HUBBUNA backup');
+    if(!confirm('Restore this backup? Items already here are kept; missing ones are added.'))return;
+    const k3=x=>JSON.stringify([x.title,x.text,x.date]);
+    write('hb_memories',mergeList(read('hb_memories'),d.memories||[],k3));
+    write('hb_letters',mergeList(read('hb_letters'),d.letters||[],k3));
+    write('hb_jokes',mergeList(read('hb_jokes'),d.jokes||[],k3));
+    write('hb_days',mergeList(read('hb_days'),d.days||[],x=>JSON.stringify([x.title,x.date])));
+    for(const x of d.photos||[]){const blob=await (await fetch(x.data)).blob();await photoPut({id:x.id||String(Date.now()+Math.random()),name:x.name,blob})}
+    renderMemories();renderLetters();renderJokes();renderDays();renderPhotos();toast('Backup restored ❤️');
+  }catch(err){console.error(err);toast('That is not a valid HUBBUNA backup file')}
+});
+updateBackupInfo();
+/* gentle reminder: at most once a day, only if no backup in 30 days */
+(function(){
+  const now=Date.now(),first=Number(localStorage.getItem('hb_first_use'))||now;
+  if(!localStorage.getItem('hb_first_use'))localStorage.setItem('hb_first_use',String(now));
+  const last=Number(localStorage.getItem('hb_last_backup'))||first;
+  const day=ymd(new Date());
+  if(now-last>30*DAY_MS&&localStorage.getItem('hb_backup_nag')!==day){localStorage.setItem('hb_backup_nag',day);setTimeout(()=>toast('It has been a while — back up your memories in More 💾'),4000)}
+})();
+
+/* ---------- PIN lock ---------- */
+const lockEl=$('lockScreen');
+let lockMode='unlock',lockBuf='',lockTmp='',lockFails=0,lockBlockedUntil=0,lockHiddenAt=0;
+async function hashPin(pin,salt){
+  const s=salt+':'+pin;
+  if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+  let h=5381;for(const c of s)h=((h<<5)+h+c.charCodeAt(0))|0;return 'x'+h;
+}
+const pinSet=()=>!!localStorage.getItem('hb_pin');
+function updatePinUI(){
+  $('setPin').textContent=pinSet()?'Change PIN':'Set PIN lock';
+  $('removePin').hidden=!pinSet();
+  $('pinInfo').textContent=pinSet()?'PIN lock is on. The app locks when opened and after a minute away.':'Keep our little world private with a 4-digit PIN.';
+}
+const lockTexts={unlock:['Enter PIN','Welcome back ♡'],'verify-change':['Current PIN','Enter your current PIN first'],new:['New PIN','Choose 4 digits'],confirm:['Repeat PIN','Enter the same 4 digits again'],'verify-remove':['Current PIN','Enter your PIN to remove the lock']};
+function paintLock(msg){
+  const t=lockTexts[lockMode];$('lockTitle').textContent=t[0];$('lockMsg').textContent=msg||t[1];
+  [...$('pinDots').children].forEach((d,i)=>d.classList.toggle('on',i<lockBuf.length));
+  $('lockCancel').classList.toggle('k-empty',lockMode==='unlock');
+}
+function openLock(mode){lockMode=mode;lockBuf='';lockTmp=mode==='new'?'':lockTmp;lockEl.classList.add('show');paintLock()}
+function closeLock(){lockEl.classList.remove('show');document.documentElement.classList.remove('is-locked');lockBuf='';lockFails=0}
+function shake(msg){const d=$('pinDots');d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');lockBuf='';paintLock(msg)}
+async function pinEntered(){
+  const pin=lockBuf;
+  if(lockMode==='new'){lockTmp=pin;lockMode='confirm';lockBuf='';return paintLock()}
+  if(lockMode==='confirm'){
+    if(pin!==lockTmp){lockMode='new';lockTmp='';return shake('The PINs did not match — start again')}
+    const salt=String(Math.random()).slice(2);localStorage.setItem('hb_pin_salt',salt);localStorage.setItem('hb_pin',await hashPin(pin,salt));
+    closeLock();updatePinUI();return toast('PIN lock is on 🔒');
+  }
+  if(Date.now()<lockBlockedUntil)return shake('Too many tries — wait a little');
+  const ok=(await hashPin(pin,localStorage.getItem('hb_pin_salt')||''))===localStorage.getItem('hb_pin');
+  if(!ok){lockFails++;if(lockFails>=5){lockBlockedUntil=Date.now()+30000;lockFails=0;return shake('Too many tries — wait 30 seconds')}return shake('Wrong PIN, try again')}
+  lockFails=0;
+  if(lockMode==='unlock')return closeLock();
+  if(lockMode==='verify-change')return openLock('new');
+  if(lockMode==='verify-remove'){localStorage.removeItem('hb_pin');localStorage.removeItem('hb_pin_salt');closeLock();updatePinUI();toast('PIN lock removed')}
+}
+function pressKey(k){if(lockBuf.length>=4)return;lockBuf+=k;paintLock();if(lockBuf.length===4)setTimeout(pinEntered,120)}
+$('keypad').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)pressKey(b.dataset.k)});
+$('lockBack').onclick=()=>{lockBuf=lockBuf.slice(0,-1);paintLock()};
+$('lockCancel').onclick=()=>{if(lockMode!=='unlock')closeLock()};
+document.addEventListener('keydown',e=>{
+  if(!lockEl.classList.contains('show'))return;
+  if(/^\d$/.test(e.key))pressKey(e.key);else if(e.key==='Backspace'){lockBuf=lockBuf.slice(0,-1);paintLock()}else if(e.key==='Escape'&&lockMode!=='unlock')closeLock();
+});
+$('setPin').onclick=()=>openLock(pinSet()?'verify-change':'new');
+$('removePin').onclick=()=>openLock('verify-remove');
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){lockHiddenAt=Date.now();return}
+  if(pinSet()&&lockHiddenAt&&Date.now()-lockHiddenAt>60000&&!lockEl.classList.contains('show')){document.documentElement.classList.add('is-locked');openLock('unlock')}
+});
+updatePinUI();
+if(pinSet())openLock('unlock');

@@ -12,6 +12,9 @@ A private, mobile-first romantic and Islamic-inspired keepsake app for **Abdussa
 - Our Story section built around the facts actually provided: both names, Kunyas, Kaunata nickname, the purpose of HUBBUNA, relationship values and hopes. It does not invent a meeting date or events. Add genuine memories in your own words.
 - Love notes, Hausa Smile Corner, private photo gallery, Qur'anic duas, dark mode and PWA install prompt.
 - Export/restore options for photos and export for text data.
+- **Our Days**: add real dates (anniversaries, birthdays) and see days to go; the next one shows on Home.
+- **PIN lock**: optional 4-digit PIN, locks on open and after a minute away. It is a privacy screen, not encryption.
+- **Backup everything**: one file with text, special days and photos, plus a gentle monthly reminder and restore.
 - Offline app shell through the service worker.
 
 ## Privacy and storage
