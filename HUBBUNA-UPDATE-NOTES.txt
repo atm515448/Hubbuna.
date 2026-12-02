@@ -1,0 +1,30 @@
+HUBBUNA CHAT — UPDATE NOTES
+
+This package is based on the supplied Hubbuna.-main (2).zip. It preserves the existing app pages, Firebase configuration, Firestore rules, local PIN lock, local media/gallery, backups, translations, and service-worker structure.
+
+Included in this update:
+- Explicit Firebase LOCAL auth persistence (already present in this source version; retained).
+- Chat message search across the currently loaded recent message window.
+- Reply to a message (reply preview is encrypted as part of the message payload).
+- Edit your own text messages.
+- Delete your own messages (existing behaviour retained).
+- Forward a message into the same private conversation.
+- Add/change your own emoji reaction (stored inside the encrypted message payload).
+- Data Saver toggle in the chat menu: loads 60 recent messages instead of 200, compresses new photos more aggressively, and lowers voice-note bitrate / maximum duration.
+- Lazy image loading and async image decoding.
+- Service worker cache version bumped to v13.
+
+Important limitations:
+- The existing 4-digit app PIN is a local privacy screen. It is not end-to-end encryption for the whole website and does not encrypt local backups.
+- Message search searches only the messages currently loaded (60 in Data Saver, 200 otherwise).
+- Photos and voice notes continue using the existing encrypted Firestore document approach. Video and arbitrary file attachments, cloud profile-photo storage, and voice/video calls are not included because this project currently has no configured Firebase Storage/call infrastructure or corresponding security rules. Enabling these safely requires a separate Storage setup and rules; this package does not invent or overwrite those settings.
+- Firebase configuration and firestore.rules were intentionally not changed.
+
+Upload:
+1. Extract this ZIP.
+2. In the existing GitHub repository, upload/replace the project files from the Hubbuna-main folder (keep the repository's existing firebase-config.js and firestore.rules unchanged if your live versions differ).
+3. Commit the update and wait for GitHub Pages to deploy.
+4. On the phone, close and reopen HUBBUNA with internet once so the v13 service worker cache installs.
+
+Recommended commit message:
+Improve private chat, add Data Saver and message actions

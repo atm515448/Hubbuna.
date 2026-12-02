@@ -19,7 +19,8 @@ if(!configured){show('chatSetup');return}
 /* ---------- state ---------- */
 let auth,store,me=null,role=LS.get('hb_chat_role')||'habiby',key=null;
 let unsubMsg=null,unsubStatus=null,started=false;
-let items=[],plain=new Map(),nodes=new Map(),firstLoad=true,unread=0;
+let items=[],plain=new Map(),nodes=new Map(),firstLoad=true,unread=0,replyTo=null,searchTerm='';
+const dataSaver=()=>LS.get('hb_chat_data_saver')==='1';
 let statusDocs={},lastTyping=0,presenceTimer=null,statusTimer=null;
 const otherName=()=>role==='habiby'?'Habibaty':'Habiby';
 const chatPage=()=>document.querySelector('.app-page[data-page="chat"]');
@@ -101,7 +102,7 @@ function openChat(){
   $('chatWho').textContent=otherName();$('chatAvatar').textContent=role==='habiby'?'خ':'أ';
   if(started)return;started=true;
   const root=store.collection('chat').doc('main');
-  unsubMsg=root.collection('messages').orderBy('ts','desc').limit(200).onSnapshot({includeMetadataChanges:true},onMessages,err=>{console.error(err);say(T('Chat cannot reach the server. Check the Firestore rules.','Hira ba ta iya isa ga sabar ba. Ka duba dokokin Firestore.'))});
+  unsubMsg=root.collection('messages').orderBy('ts','desc').limit(dataSaver()?60:200).onSnapshot({includeMetadataChanges:true},onMessages,err=>{console.error(err);say(T('Chat cannot reach the server. Check the Firestore rules.','Hira ba ta iya isa ga sabar ba. Ka duba dokokin Firestore.'))});
   unsubStatus=root.collection('status').onSnapshot(s=>{statusDocs={};s.forEach(d=>{statusDocs[d.id]=d.data({serverTimestamps:'estimate'})});paintStatus()});
   ping();presenceTimer=setInterval(()=>{if(!document.hidden)ping()},45000);statusTimer=setInterval(paintStatus,15000);
 }
@@ -112,7 +113,7 @@ async function onMessages(snap){
   const list=[];
   snap.forEach(doc=>list.push({id:doc.id,ref:doc.ref,d:doc.data({serverTimestamps:'estimate'}),pending:doc.metadata.hasPendingWrites}));
   list.reverse();
-  for(const it of list){if(!plain.has(it.id)){plain.set(it.id,await unseal(it.d))}}
+  for(const it of list){plain.set(it.id,await unseal(it.d))}
   const added=[];snap.docChanges().forEach(c=>{if(c.type==='added'&&!c.doc.metadata.hasPendingWrites&&c.doc.data().from!==me.uid)added.push(c.doc.id)});
   items=list;paint();
   const incoming=list.filter(i=>i.d.from!==me.uid);
@@ -170,20 +171,22 @@ function ticks(i){
 }
 function bodyHTML(p){
   if(!p)return '<em class="locked">🔒 '+T("Can't open this message","Ba a iya buɗe wannan saƙon ba")+'</em>';
-  if(p.k==='img')return '<img class="b-img" alt="photo" src="'+esc(p.src)+'">'+(p.t?'<p>'+esc(p.t).replace(/\n/g,'<br>')+'</p>':'');
+  if(p.k==='img')return '<img class="b-img" loading="lazy" decoding="async" alt="photo" src="'+esc(p.src)+'">'+(p.t?'<p>'+esc(p.t).replace(/\n/g,'<br>')+'</p>':'');
   if(p.k==='voice')return '<div class="b-voice"><span>🎙️ '+Math.floor((p.dur||0)/60)+':'+pad((p.dur||0)%60)+'</span><audio controls preload="metadata" src="'+esc(p.src)+'"></audio></div>';
   return '<p>'+esc(p.t||'').replace(/\n/g,'<br>')+'</p>';
 }
 function makeNode(i){
-  const mine=i.d.from===me.uid,el=document.createElement('div');
+  const mine=i.d.from===me.uid,el=document.createElement('div'),payload=plain.get(i.id)||{};
   el.className='bubble '+(mine?'me':'her');el.dataset.id=i.id;
-  el.innerHTML='<div class="b-body">'+bodyHTML(plain.get(i.id))+'</div><div class="b-meta"><span class="b-time"></span>'+(mine?'<span class="b-tick"></span><button type="button" class="b-del" aria-label="Delete">🗑</button>':'')+'</div>';
+  const reply=payload.reply?'<div class="b-reply-quote">↪ '+esc(payload.reply)+'</div>':'';
+  const reactions=payload.rx?Object.entries(payload.rx).map(([uid,emoji])=>'<span class="b-reaction">'+esc(emoji)+'</span>').join(''):'';
+  el.innerHTML=reply+'<div class="b-body">'+bodyHTML(payload)+'</div><div class="b-reactions">'+reactions+'</div><div class="b-actions"><button type="button" data-act="reply">Reply</button><button type="button" data-act="react">React</button><button type="button" data-act="forward">Forward</button>'+(mine&&payload.k==='text'?'<button type="button" data-act="edit">Edit</button>':'')+(mine?'<button type="button" data-act="delete">Delete</button>':'')+'</div><div class="b-meta"><span class="b-time"></span>'+(mine?'<span class="b-tick"></span>':'')+'</div>';
   return el;
 }
 function paint(){
   const box=$('chatList'),near=box.scrollHeight-box.scrollTop-box.clientHeight<140;
   const frag=document.createDocumentFragment();let last='',bad=0,fromHer=0;
-  items.forEach(i=>{
+  items.filter(i=>{if(!searchTerm)return true;const p=plain.get(i.id)||{};return String(p.t||'').toLowerCase().includes(searchTerm)}).forEach(i=>{
     const dt=i.d.ts&&i.d.ts.toDate?i.d.ts.toDate():new Date();
     const lab=dayLabel(dt);if(lab!==last){const s=document.createElement('div');s.className='day-sep';s.innerHTML='<span>'+esc(lab)+'</span>';frag.appendChild(s);last=lab}
     let el=nodes.get(i.id);if(!el){el=makeNode(i);nodes.set(i.id,el)}
@@ -199,13 +202,36 @@ function paint(){
   const lastMine=items.length&&items[items.length-1].d.from===me.uid;
   if(near||firstLoad||lastMine)box.scrollTop=box.scrollHeight;
 }
-$('chatList').addEventListener('click',e=>{
+async function updateEncryptedMessage(id,mutate){
+  const old=plain.get(id);if(!old)return;
+  const next={...old};mutate(next);const sealed=await seal(next);
+  await store.collection('chat').doc('main').collection('messages').doc(id).update({iv:sealed.iv,ct:sealed.ct,kind:next.k});
+  plain.set(id,next);nodes.delete(id);paint();
+}
+$('chatList').addEventListener('click',async e=>{
   const img=e.target.closest('.b-img');if(img){$('chatLight').querySelector('img').src=img.src;$('chatLight').hidden=false;return}
-  const del=e.target.closest('.b-del');
-  if(del){const id=del.closest('.bubble').dataset.id;if(confirm('Delete this message for both of us?'))store.collection('chat').doc('main').collection('messages').doc(id).delete().catch(()=>say(T('Could not delete.','Ba a iya gogewa ba.')));return}
   if(e.target.closest('audio'))return;
-  const b=e.target.closest('.bubble.me');document.querySelectorAll('.bubble.sel').forEach(x=>x!==b&&x.classList.remove('sel'));if(b)b.classList.toggle('sel');
+  const bubble=e.target.closest('.bubble');if(!bubble)return;
+  const id=bubble.dataset.id,entry=items.find(x=>x.id===id),payload=plain.get(id)||{};
+  const action=e.target.closest('[data-act]')?.dataset.act;
+  if(!action)return;
+  try{
+    if(action==='delete'){
+      if(confirm('Delete this message for both of you?'))await store.collection('chat').doc('main').collection('messages').doc(id).delete();
+    }else if(action==='reply'){
+      replyTo={id,text:String(payload.t|| (payload.k==='img'?'Photo':'Voice message')).slice(0,100)};
+      $('replyText').textContent='Replying to: '+replyTo.text;$('replyStrip').hidden=false;inp.focus();
+    }else if(action==='edit'){
+      const value=prompt('Edit your message:',payload.t||'');if(value!==null&&value.trim())await updateEncryptedMessage(id,p=>{p.t=value.trim()});
+    }else if(action==='forward'){
+      if(confirm('Forward this message into your chat?'))await sendPayload({...payload,reply:undefined,rx:undefined});
+    }else if(action==='react'){
+      const emoji=prompt('Choose a reaction: ❤️ 😂 👍 😢 😍','❤️');if(emoji)await updateEncryptedMessage(id,p=>{p.rx={...(p.rx||{}),[me.uid]:emoji.slice(0,8)}});
+    }
+  }catch(err){console.error(err);say(T('That action could not be completed.','Ba a iya kammala wannan aikin ba.'))}
 });
+$('chatSearch').addEventListener('input',e=>{searchTerm=e.target.value.trim().toLowerCase();paint()});
+$('replyCancel').onclick=()=>{replyTo=null;$('replyStrip').hidden=true};
 $('chatLight').addEventListener('click',()=>{$('chatLight').hidden=true});
 
 /* ---------- typing and "last seen" ---------- */
@@ -235,7 +261,7 @@ async function sendPayload(p){
 const inp=$('chatInput');
 function syncBtn(){const has=inp.value.trim().length>0;$('chatSend').hidden=!has;$('chatMic').hidden=has;inp.style.height='auto';inp.style.height=Math.min(inp.scrollHeight,120)+'px'}
 inp.addEventListener('input',()=>{syncBtn();typing()});
-function sendText(){const t=inp.value.trim();if(!t)return;inp.value='';syncBtn();sendPayload({k:'text',t});inp.focus()}
+function sendText(){const t=inp.value.trim();if(!t)return;const payload={k:'text',t};if(replyTo)payload.reply=replyTo.text;replyTo=null;$('replyStrip').hidden=true;inp.value='';syncBtn();sendPayload(payload);inp.focus()}
 $('chatSend').onclick=sendText;
 inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&window.matchMedia('(hover:hover)').matches){e.preventDefault();sendText()}});
 
@@ -247,12 +273,12 @@ $('chatPhoto').addEventListener('change',async e=>{
   catch(err){console.error(err);say(T('Could not use that photo.','Ba a iya amfani da wannan hoton ba.'))}
 });
 async function shrink(file){
-  const bmp=await createImageBitmap(file);let max=1000,q=.72,out='';
+  const bmp=await createImageBitmap(file);let max=dataSaver()?640:1000,q=dataSaver()?.55:.72,out='';
   for(let t=0;t<8;t++){
     const k=Math.min(1,max/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');
     c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
     c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);out=c.toDataURL('image/jpeg',q);
-    if(out.length<480000)break;q-=.1;if(q<.4){q=.65;max*=.75}
+    if(out.length<(dataSaver()?220000:480000))break;q-=.1;if(q<.4){q=.65;max*=.75}
   }
   return out;
 }
@@ -264,7 +290,7 @@ $('chatMic').onclick=async()=>{
   if(!navigator.mediaDevices||!window.MediaRecorder){say(T('Voice notes are not supported on this phone.','Wannan wayar ba ta goyon bayan saƙon murya.'));return}
   try{recStream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){say(T('Allow the microphone to send voice notes.','Ka ba da izinin makirufo don aika saƙon murya.'));return}
   const mime=['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(m=>MediaRecorder.isTypeSupported(m))||'';
-  rec=new MediaRecorder(recStream,mime?{mimeType:mime,audioBitsPerSecond:24000}:{audioBitsPerSecond:24000});
+  rec=new MediaRecorder(recStream,mime?{mimeType:mime,audioBitsPerSecond:dataSaver()?12000:24000}:{audioBitsPerSecond:dataSaver()?12000:24000});
   recChunks=[];recCancel=false;rec.ondataavailable=e=>e.data.size&&recChunks.push(e.data);
   rec.onstop=async()=>{
     recStream.getTracks().forEach(t=>t.stop());clearInterval(recTick);$('chatBar').hidden=false;$('chatRec').hidden=true;
@@ -275,7 +301,7 @@ $('chatMic').onclick=async()=>{
     sendPayload({k:'voice',src,dur});
   };
   rec.start();recT0=Date.now();$('chatBar').hidden=true;$('chatRec').hidden=false;$('recTime').textContent='0:00';
-  recTick=setInterval(()=>{const s=Math.round((Date.now()-recT0)/1000);$('recTime').textContent=fmt(s);if(s>=90)rec.stop()},500);
+  recTick=setInterval(()=>{const s=Math.round((Date.now()-recT0)/1000);$('recTime').textContent=fmt(s);if(s>=(dataSaver()?60:90))rec.stop()},500);
 };
 $('recSend').onclick=()=>{if(rec&&rec.state!=='inactive')rec.stop()};
 $('recCancel').onclick=()=>{recCancel=true;if(rec&&rec.state!=='inactive')rec.stop()};
@@ -283,6 +309,8 @@ $('recCancel').onclick=()=>{recCancel=true;if(rec&&rec.state!=='inactive')rec.st
 /* ---------- menu ---------- */
 $('chatMenuBtn').onclick=e=>{e.stopPropagation();$('chatMenu').hidden=!$('chatMenu').hidden};
 document.addEventListener('click',()=>{if($('chatMenu'))$('chatMenu').hidden=true});
+$('chatDataSaver').textContent='Data Saver: '+(dataSaver()?'On':'Off');
+$('chatDataSaver').onclick=()=>{LS.set('hb_chat_data_saver',dataSaver()?'0':'1');$('chatDataSaver').textContent='Data Saver: '+(dataSaver()?'On':'Off');if(unsubMsg){unsubMsg();unsubMsg=null;unsubMsg=store.collection('chat').doc('main').collection('messages').orderBy('ts','desc').limit(dataSaver()?60:200).onSnapshot({includeMetadataChanges:true},onMessages,err=>console.error(err));}say(dataSaver()?'Data Saver enabled: loads fewer recent messages and compresses new media.':'Data Saver disabled')};
 $('chatNotif').onclick=async()=>{
   if(!('Notification' in window)){say(T('Notifications are not supported here.','Wannan wayar ba ta goyon bayan sanarwa.'));return}
   const r=await Notification.requestPermission();say(r==='granted'?T('Notifications are on 💌','An kunna sanarwa 💌'):T('Notifications are off.','An kashe sanarwa.'));
