@@ -36,3 +36,7 @@ Created by **Abdussalam Tahir Malumfashi**
 
 ## v10
 - Our Story is now nine short chapters in Habiby's own voice (Hausa and English), each with a "Muhimmi / Important" note. The old narrator-style cards are removed automatically from saved moments.
+
+## v11 Chat
+- New Chat page: private chat between Habiby and Habibaty over Firebase (data/Wi-Fi), end-to-end locked with a shared secret phrase, photos, voice notes, ticks (sent/delivered/seen), typing and last seen.
+- Needs one-time setup: see SETUP-CHAT.md, firestore.rules and firebase-config.js.

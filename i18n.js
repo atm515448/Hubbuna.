@@ -3,6 +3,11 @@
    Stories, songs, messages and duas are already bilingual and are left alone. */
 const HA={
 /* header, nav, dock */
+/* chat */
+'Chat':'Hira','Just the two of us':'Mu biyu kaɗai','Our Chat':'Hirarmu','Private messages between Habiby and Habibaty.':'Saƙonni na sirri tsakanin Habiby da Habibaty.','Our chat':'Hirarmu','Just the two of us, private and locked':'Mu biyu kaɗai, a kulle kuma na sirri',
+'Chat is not switched on yet':'Ba a kunna hira tukuna ba','Chat needs a free online service (Firebase) to carry messages between your two phones. Follow SETUP-CHAT.md in the app folder, then paste the settings into firebase-config.js.':'Hira tana buƙatar wata sabis ta kyauta a kan layi (Firebase) don ɗaukar saƙonni tsakanin wayoyinku biyu. Ku bi SETUP-CHAT.md da ke cikin fayilolin app, sannan ku manna saitunan a firebase-config.js.',
+'Sign in to our chat':'Shiga hirarmu','I am':'Ni ne','Email':'Imel','Password':'Kalmar sirri ta shiga','Our secret phrase':'Kalmarmu ta sirri','At least 6 characters':'Aƙalla haruffa 6','Only you two know this phrase. Messages are locked with it, so nobody else can read them, not even the service that carries them. Use exactly the same phrase on both phones.':'Ku biyu kaɗai ne kuka san wannan kalma. Ana kulle saƙonni da ita, don haka babu wanda zai iya karanta su, ko ma sabis ɗin da ke ɗaukar su. A yi amfani da kalma ɗaya ainihin a wayoyin biyu.','Sign in':'Shiga',
+'Turn on notifications':'Kunna sanarwa','Change secret phrase':'Canja kalmar sirri','Sign out':'Fita','These messages cannot be opened. Check that the secret phrase is the same on both phones.':'Ba a iya buɗe waɗannan saƙonni ba. Ku duba cewa kalmar sirri ɗaya ce a wayoyin biyu.','Change phrase':'Canja kalma','Say salaam to start our chat 💌':'Ka fara hirarmu da sallama 💌','Write a message…':'Rubuta saƙo…','Recording…':'Ana ɗauka…','Delete this message for both of us?':'A goge wannan saƙo ga mu biyu?',
 '· OUR LITTLE WORLD':'· ƘARAMAR DUNIYARMU','Home':'Gida','Us':'Mu','Our Story':'Labarinmu','Days':'Ranaku','Love Notes':'Saƙonnin Soyayya','Laugh & Learn':'Dariya & Ilimi','Songs':'Waƙoƙi','Gallery':'Hotuna','Duas':"Addu'o'i",'More':'Ƙari',
 'Story':'Labari','Laugh':'Dariya','Photos':'Hotuna',
 /* home */

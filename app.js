@@ -5,7 +5,7 @@ const escapeHTML = (s='') => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<
 function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600);}
 $('menuBtn').addEventListener('click',()=>$('mainNav').classList.toggle('open'));
 function showPage(page, updateHash=true){
-  const valid=['home','us','story','days','letters','funny','poems','gallery','duas','more'];
+  const valid=['home','chat','us','story','days','letters','funny','poems','gallery','duas','more'];
   if(!valid.includes(page)) page='home';
   document.querySelectorAll('.app-page').forEach(el=>el.classList.toggle('is-active',el.dataset.page===page));
   document.querySelectorAll('[data-route]').forEach(a=>a.classList.toggle('active',a.dataset.route===page));

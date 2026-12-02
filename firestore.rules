@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ONLY these two accounts can use the chat. Put your two real emails here.
+    function allowed() {
+      return request.auth != null
+        && request.auth.token.email in [
+          'HABIBY-EMAIL@example.com',
+          'HABIBATY-EMAIL@example.com'
+        ];
+    }
+
+    match /chat/main/messages/{id} {
+      allow read: if allowed();
+      allow create: if allowed()
+        && request.resource.data.from == request.auth.uid
+        && request.resource.data.keys().hasOnly(['from','role','kind','iv','ct','ts','delivered','seen'])
+        && request.resource.size() < 1000000;
+      // the other person may only change delivered / seen
+      allow update: if allowed()
+        && resource.data.from != request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['delivered','seen','seenAt']);
+      // you can delete only your own messages
+      allow delete: if allowed() && resource.data.from == request.auth.uid;
+    }
+
+    match /chat/main/status/{uid} {
+      allow read: if allowed();
+      allow write: if allowed() && request.auth.uid == uid;
+    }
+  }
+}
