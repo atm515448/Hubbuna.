@@ -20,8 +20,7 @@ if(!configured){show('chatSetup');return}
 let auth,store,me=null,role=LS.get('hb_chat_role')||'habiby',key=null;
 let unsubMsg=null,unsubStatus=null,started=false;
 let items=[],plain=new Map(),nodes=new Map(),firstLoad=true,unread=0;
-let statusDocs={},lastTyping=0,presenceTimer=null,statusTimer=null,replyTo=null;
-const dataSaver=()=>LS.get('hb_data_saver')==='1';
+let statusDocs={},lastTyping=0,presenceTimer=null,statusTimer=null;
 const otherName=()=>role==='habiby'?'Habibaty':'Habiby';
 const chatPage=()=>document.querySelector('.app-page[data-page="chat"]');
 const onChat=()=>!!chatPage()&&chatPage().classList.contains('is-active')&&!document.hidden;
@@ -47,6 +46,9 @@ async function boot(){
   }catch(e){show('chatLogin');$('loginMsg').textContent=T('Could not load the chat files. Open the app once with internet, then try again.','Ba a iya buɗe fayilolin hira ba. Ka buɗe app da intanet sau ɗaya, sannan ka sake gwadawa.');return}
   firebase.initializeApp(CFG);
   auth=firebase.auth();store=firebase.firestore();
+  // Keep the Firebase account signed in on this device after the first login.
+  // The app-wide PIN screen in app.js remains the local privacy lock.
+  try{await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)}catch(e){}
   try{await store.enablePersistence({synchronizeTabs:true})}catch(e){}
   auth.onAuthStateChanged(async u=>{
     me=u;
@@ -168,15 +170,14 @@ function ticks(i){
 }
 function bodyHTML(p){
   if(!p)return '<em class="locked">🔒 '+T("Can't open this message","Ba a iya buɗe wannan saƙon ba")+'</em>';
-  const quote=p.reply?'<div class="reply-quote"><b>'+esc(p.reply.role==='habiby'?'Habiby':'Habibaty')+'</b><span>'+esc(p.reply.text)+'</span></div>':'';
-  if(p.k==='img')return quote+'<img class="b-img" alt="photo" src="'+esc(p.src)+'">'+(p.t?'<p>'+esc(p.t).replace(/\n/g,'<br>')+'</p>':'');
-  if(p.k==='voice')return quote+'<div class="b-voice"><span>🎙️ '+Math.floor((p.dur||0)/60)+':'+pad((p.dur||0)%60)+'</span><audio controls preload="metadata" src="'+esc(p.src)+'"></audio></div>';
-  return quote+'<p>'+esc(p.t||'').replace(/\n/g,'<br>')+'</p>';
+  if(p.k==='img')return '<img class="b-img" alt="photo" src="'+esc(p.src)+'">'+(p.t?'<p>'+esc(p.t).replace(/\n/g,'<br>')+'</p>':'');
+  if(p.k==='voice')return '<div class="b-voice"><span>🎙️ '+Math.floor((p.dur||0)/60)+':'+pad((p.dur||0)%60)+'</span><audio controls preload="metadata" src="'+esc(p.src)+'"></audio></div>';
+  return '<p>'+esc(p.t||'').replace(/\n/g,'<br>')+'</p>';
 }
 function makeNode(i){
   const mine=i.d.from===me.uid,el=document.createElement('div');
   el.className='bubble '+(mine?'me':'her');el.dataset.id=i.id;
-  el.innerHTML='<div class="b-body">'+bodyHTML(plain.get(i.id))+'</div><div class="b-meta"><span class="b-time"></span>'+(mine?'<span class="b-tick"></span>':'')+'<button type="button" class="b-reply" aria-label="Reply">↩</button>'+(mine?'<button type="button" class="b-del" aria-label="Delete">🗑</button>':'')+'</div>';
+  el.innerHTML='<div class="b-body">'+bodyHTML(plain.get(i.id))+'</div><div class="b-meta"><span class="b-time"></span>'+(mine?'<span class="b-tick"></span><button type="button" class="b-del" aria-label="Delete">🗑</button>':'')+'</div>';
   return el;
 }
 function paint(){
@@ -200,8 +201,6 @@ function paint(){
 }
 $('chatList').addEventListener('click',e=>{
   const img=e.target.closest('.b-img');if(img){$('chatLight').querySelector('img').src=img.src;$('chatLight').hidden=false;return}
-  const reply=e.target.closest('.b-reply');
-  if(reply){const bubble=reply.closest('.bubble'),id=bubble.dataset.id,p=plain.get(id),item=items.find(x=>x.id===id);const excerpt=p?(p.k==='text'?(p.t||''):p.k==='img'?'📷 Photo':'🎙️ Voice message'):'Encrypted message';replyTo={id,role:item&&item.d.role|| (item&&item.d.from===me.uid?'habiby':'habibaty'),text:String(excerpt).slice(0,100)};$('replyPreviewText').textContent=(replyTo.role==='habiby'?'Habiby: ':'Habibaty: ')+replyTo.text;$('replyPreview').hidden=false;inp.focus();return}
   const del=e.target.closest('.b-del');
   if(del){const id=del.closest('.bubble').dataset.id;if(confirm('Delete this message for both of us?'))store.collection('chat').doc('main').collection('messages').doc(id).delete().catch(()=>say(T('Could not delete.','Ba a iya gogewa ba.')));return}
   if(e.target.closest('audio'))return;
@@ -236,8 +235,7 @@ async function sendPayload(p){
 const inp=$('chatInput');
 function syncBtn(){const has=inp.value.trim().length>0;$('chatSend').hidden=!has;$('chatMic').hidden=has;inp.style.height='auto';inp.style.height=Math.min(inp.scrollHeight,120)+'px'}
 inp.addEventListener('input',()=>{syncBtn();typing()});
-function sendText(){const t=inp.value.trim();if(!t)return;inp.value='';syncBtn();const p={k:'text',t};if(replyTo)p.reply={...replyTo};replyTo=null;$('replyPreview').hidden=true;sendPayload(p);inp.focus()}
-$('replyCancel').onclick=()=>{replyTo=null;$('replyPreview').hidden=true};
+function sendText(){const t=inp.value.trim();if(!t)return;inp.value='';syncBtn();sendPayload({k:'text',t});inp.focus()}
 $('chatSend').onclick=sendText;
 inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&window.matchMedia('(hover:hover)').matches){e.preventDefault();sendText()}});
 
@@ -249,12 +247,12 @@ $('chatPhoto').addEventListener('change',async e=>{
   catch(err){console.error(err);say(T('Could not use that photo.','Ba a iya amfani da wannan hoton ba.'))}
 });
 async function shrink(file){
-  const bmp=await createImageBitmap(file);let max=dataSaver()?640:1000,q=dataSaver()?.52:.72,out='';
+  const bmp=await createImageBitmap(file);let max=1000,q=.72,out='';
   for(let t=0;t<8;t++){
     const k=Math.min(1,max/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');
     c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
     c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);out=c.toDataURL('image/jpeg',q);
-    if(out.length<(dataSaver()?180000:480000))break;q-=.1;if(q<.4){q=.65;max*=.75}
+    if(out.length<480000)break;q-=.1;if(q<.4){q=.65;max*=.75}
   }
   return out;
 }
@@ -285,8 +283,6 @@ $('recCancel').onclick=()=>{recCancel=true;if(rec&&rec.state!=='inactive')rec.st
 /* ---------- menu ---------- */
 $('chatMenuBtn').onclick=e=>{e.stopPropagation();$('chatMenu').hidden=!$('chatMenu').hidden};
 document.addEventListener('click',()=>{if($('chatMenu'))$('chatMenu').hidden=true});
-function paintDataSaver(){const b=$('chatDataSaver');if(!b)return;b.textContent=dataSaver()?'Data Saver: On':'Data Saver: Off';b.setAttribute('aria-pressed',String(dataSaver()))}
-$('chatDataSaver').onclick=()=>{LS.set('hb_data_saver',dataSaver()?'0':'1');paintDataSaver();say(dataSaver()?T('Data Saver is on. Photos will use less data.','An kunna rage data. Hotuna za su fi amfani da ƙaramin data.') :T('Data Saver is off.','An kashe rage data.'))};paintDataSaver();
 $('chatNotif').onclick=async()=>{
   if(!('Notification' in window)){say(T('Notifications are not supported here.','Wannan wayar ba ta goyon bayan sanarwa.'));return}
   const r=await Notification.requestPermission();say(r==='granted'?T('Notifications are on 💌','An kunna sanarwa 💌'):T('Notifications are off.','An kashe sanarwa.'));
