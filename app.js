@@ -25,6 +25,8 @@ const poems=[
 {title:'Makoma',tag:'HAUSA',text:'Gobe a hannun Allah take,\nMu yi kokari, mu yi addu’a,\nMu zabi alheri a yau,\nMu bar sakamako ga Mahalicci.'}
 ];
 function renderPoems(){$('poemList').innerHTML=poems.map(x=>`<article class="poem-card"><small>${escapeHTML(x.tag)}</small><h3>${escapeHTML(x.title)}</h3><p>${escapeHTML(x.text).replace(/\n/g,'<br>')}</p></article>`).join('')}
+const LEGACY_MEM=['the names','the names we keep','the nicknames','what this space holds','the values','the hope'];
+(function(){try{const a=read('hb_memories'),b=a.filter(x=>!LEGACY_MEM.includes(String(x.title||'').trim().toLowerCase()));if(b.length!==a.length)write('hb_memories',b)}catch(e){}})();
 function renderMemories(){const items=read('hb_memories');$('memoryList').innerHTML=items.length?items.map(x=>`<article class="memory-item"><small>${escapeHTML(x.date||'')}</small><h3>${escapeHTML(x.title)}</h3><p>${escapeHTML(x.text)}</p></article>`).join(''):'<div class="empty-note"><b>Our moments will be kept here</b><p>Add the little things we want to remember, in our own words.</p></div>'}
 function renderLetters(){const items=read('hb_letters');$('letterList').innerHTML=items.map(x=>`<article class="story-card"><small>${escapeHTML(x.date)}</small><h3>${escapeHTML(x.title)}</h3><p>${escapeHTML(x.text)}</p></article>`).join('')}
 $('memoryForm').addEventListener('submit',e=>{e.preventDefault();const a=read('hb_memories');a.unshift({title:$('memoryTitle').value.trim(),text:$('memoryText').value.trim(),date:new Date().toLocaleDateString()});write('hb_memories',a);e.target.reset();renderMemories();toast('Memory saved ❤️')});
@@ -307,12 +309,14 @@ document.addEventListener('click',e=>{
 $('jokeForm').addEventListener('submit',e=>{e.preventDefault();const a=read('hb_jokes');a.unshift({cat:$('jokeCat').value,title:$('jokeTitle').value.trim(),text:$('jokeText').value.trim(),date:new Date().toLocaleDateString()});write('hb_jokes',a);e.target.reset();renderStories();toast('Story added ❤️')});
 renderStories();
 
-/* Our story (Habiby to Habibaty) */
-function renderLoveStory(id,text){
-  const parts=text.split(/\n\s*\n/),first=parts.shift(),last=parts.pop();
-  $(id).innerHTML=`<div class="letter-top">♡ FROM HABIBY · TO HABIBATY</div><h3>${escapeHTML(first)}</h3>${parts.map(p=>`<p>${escapeHTML(p)}</p>`).join('')}<span class="sign">${escapeHTML(last).replace(/\n/g,'<br>')}</span>`;
+/* Our story (Habiby to Habibaty): chapters, each with its most important point, then the full letter */
+function renderLoveStory(id,text,lang){
+  const parts=text.split(/\n\s*\n/),first=parts.shift(),last=parts.pop(),ha=lang==='ha';
+  const chapters=STORY_CHAPTERS.map(c=>{const x=c[lang];return `<section class="chapter"><span class="ch-n">${c.n}</span><h3>${escapeHTML(x.t)}</h3><p>${escapeHTML(x.p)}</p><div class="ch-key"><b>${ha?'✦ Muhimmi':'✦ Important'}</b><span>${escapeHTML(x.k)}</span></div></section>`}).join('');
+  $(id).setAttribute('data-notr','');
+  $(id).innerHTML=`<div class="letter-top">♡ ${ha?'DAGA HABIBY · ZUWA GA HABIBATY':'FROM HABIBY · TO HABIBATY'}</div><h3>${escapeHTML(first)}</h3><div class="chapters">${chapters}</div><details class="full-letter"><summary>${ha?'Karanta cikakkiyar wasiƙata':'Read my full letter'}</summary>${parts.map(p=>`<p>${escapeHTML(p)}</p>`).join('')}<span class="sign">${escapeHTML(last).replace(/\n/g,'<br>')}</span></details>`;
 }
-renderLoveStory('t-lov-ha',LOVE_STORY_HA);renderLoveStory('t-lov-en',LOVE_STORY_EN);
+renderLoveStory('t-lov-ha',LOVE_STORY_HA,'ha');renderLoveStory('t-lov-en',LOVE_STORY_EN,'en');
 
 /* Message of the day (changes every day) */
 (function(){
