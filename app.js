@@ -309,12 +309,11 @@ document.addEventListener('click',e=>{
 $('jokeForm').addEventListener('submit',e=>{e.preventDefault();const a=read('hb_jokes');a.unshift({cat:$('jokeCat').value,title:$('jokeTitle').value.trim(),text:$('jokeText').value.trim(),date:new Date().toLocaleDateString()});write('hb_jokes',a);e.target.reset();renderStories();toast('Story added ❤️')});
 renderStories();
 
-/* Our story (Habiby to Habibaty): chapters, each with its most important point, then the full letter */
+/* Our story: show the original letter only; the nine chapter cards have been removed. */
 function renderLoveStory(id,text,lang){
-  const parts=text.split(/\n\s*\n/),first=parts.shift(),last=parts.pop(),ha=lang==='ha';
-  const chapters=STORY_CHAPTERS.map(c=>{const x=c[lang];return `<section class="chapter"><span class="ch-n">${c.n}</span><h3>${escapeHTML(x.t)}</h3><p>${escapeHTML(x.p)}</p><div class="ch-key"><b>${ha?'✦ Muhimmi':'✦ Important'}</b><span>${escapeHTML(x.k)}</span></div></section>`}).join('');
+  const parts=text.split(/\n\s*\n/),first=parts.shift(),last=parts.pop();
   $(id).setAttribute('data-notr','');
-  $(id).innerHTML=`<div class="letter-top">♡ ${ha?'DAGA HABIBY · ZUWA GA HABIBATY':'FROM HABIBY · TO HABIBATY'}</div><h3>${escapeHTML(first)}</h3><div class="chapters">${chapters}</div><details class="full-letter"><summary>${ha?'Karanta cikakkiyar wasiƙata':'Read my full letter'}</summary>${parts.map(p=>`<p>${escapeHTML(p)}</p>`).join('')}<span class="sign">${escapeHTML(last).replace(/\n/g,'<br>')}</span></details>`;
+  $(id).innerHTML=`<h3>${escapeHTML(first)}</h3>${parts.map(p=>`<p>${escapeHTML(p)}</p>`).join('')}<span class="sign">${escapeHTML(last).replace(/\n/g,'<br>')}</span>`;
 }
 renderLoveStory('t-lov-ha',LOVE_STORY_HA,'ha');renderLoveStory('t-lov-en',LOVE_STORY_EN,'en');
 

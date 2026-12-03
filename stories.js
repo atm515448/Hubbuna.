@@ -227,35 +227,3 @@ God willing, I will never stop praying: our love, our prayers, our future. May a
 
 Yours, always, by Allah's permission,
 Habiby (Abu Abdullah)`;
-
-
-/* Our story in chapters (Habiby's own voice). Each chapter has a "key" = the most important thing to hold on to. */
-const STORY_CHAPTERS=[
-{n:'1',
- ha:{t:'Sunayenmu',p:'Sunana Abdussalam Tahir, kunyata Abu Abdullah, kuma ke kina kirana Habiby. Sunanki Khadijah Lawal, kunyarki Ummu Abdullah. Sunayen nan ba kalmomi kawai ba ne a wurina. Kowane suna yana ɗauke da bege, kuma ina kiran su da girmamawa.',k:'Sunan wanda kake so ka riƙe shi da girma. Ka kira shi cikin ladabi, a kowane lokaci.'},
- en:{t:'Our names',p:'My name is Abdussalam Tahir, my kunya is Abu Abdullah, and you call me Habiby. Your name is Khadijah Lawal, your kunya Ummu Abdullah. These names are not just words to me. Each one carries a hope, and I say them with respect.',k:'Hold the name of the one you love with honour. Say it gently, every single time.'}},
-{n:'2',
- ha:{t:'Habibaty',p:'Ina da sunaye da yawa a gare ki, domin ɗaya bai ishe ni ba. Habibaty, saboda ke ce masoyiyata, kuma shi ne sunan da kike so fiye da kowanne. Gimbiyata, saboda halinki yana da martaba. Hajiyata, saboda ina roƙon Allah ya tara mu a mafi alherin wuri. Kaunata da Masoyiyata, saboda kowanne yana ɗauke da wani ɓangare na abin da nake ji. My Queen, saboda a zuciyata kin hau sarauta ba tare da kin nema ba.',k:'Sunan ƙauna ƙaramin abu ne, amma yana tuna wa mutum cewa ana tunaninsa. Kar ka daina yi.'},
- en:{t:'Habibaty',p:'I have many names for you, because one is never enough. Habibaty, because you are my beloved, and it is the one you love best. Gimbiyata, because your character carries a royal grace. Hajiyata, because I ask Allah to gather us in the best of places. Kaunata and Masoyiyata, because each holds a different part of what I feel. My Queen, because in my heart you took the throne without ever asking for it.',k:'A pet name is a small thing, yet it tells a person they are thought of. Never stop saying it.'}},
-{n:'3',
- ha:{t:'Addu\'ar safiya',p:'Da safe, kafin komai, sunanki yana zuwa a zuciyata. Wani lokaci ma kafin in tashi daga sallah, hannayena suna sama ina roƙon Allah ya ba ki lafiya, ilimi mai amfani da arziki na halal, ya kuma kare ki daga kowane cutarwa. Ba ki sani ba, amma a haka kowace ranata take farawa.',k:'Addu\'a ita ce kyauta ta farko. Kafin in nemi wani abu gare ki, ina roƙon Allah a gare ki.'},
- en:{t:'Morning prayers',p:'In the morning, before anything else, your name comes to my mind. Sometimes before I have even risen from prayer, my hands are already raised, asking Allah to grant you health, beneficial knowledge and lawful provision, and to protect you from every harm. You do not know it, but this is how each of my days begins.',k:'Dua is the first gift. Before I ask anything of you, I ask Allah for you.'}},
-{n:'4',
- ha:{t:'Ziyarar da na kawo miki',p:'Ina tuna ziyarar da na kawo miki. Na gan ki, na kuma ga yadda kika nuna mini ƙauna ba tare da hayaniya ba. Wannan rana ta zauna a zuciyata. Na koma gida ina cewa: irin wannan ƙauna ba ta zuwa kowace rana. Dole in kiyaye ta, in kuma gode wa Allah.',k:'Ƙauna ta gaske tana bayyana a hali, ba a surutu ba. Idan ka same ta, ka kiyaye ta ka gode wa Allah.'},
- en:{t:'The day I visited you',p:'I remember the visit I made to you. I saw you, and I saw how you showed me love without making any noise about it. That day stayed in my heart. I went home thinking: this kind of love does not come every day. I must guard it, and thank Allah for it.',k:'Real love shows in conduct, not in noise. When you find it, guard it and thank Allah.'}},
-{n:'5',
- ha:{t:'Saƙonnina',p:'Shi ya sa nake aiko miki saƙonni: na gode, ina kewarki, ina kwana lafiya, kwana lafiya. Ƙananan kalmomi ne, amma ina nufin su, domin ina so ki sani ba ki kaɗai ba ce.',k:'Ƙananan kalmomi, idan an maimaita su da gaskiya, su ne ginshiƙin dangantaka.'},
- en:{t:'My messages',p:'That is why I send you messages: thank you, I miss you, good morning, good night. They are small words, but I mean them, because I want you to know you are never alone.',k:'Small words, repeated with sincerity, are the pillars of a relationship.'}},
-{n:'6',
- ha:{t:'Alƙur\'ani, shafi ɗaya a rana',p:'Ina da buri a gare ki. Ina so ki kusanci Alƙur\'ani, ki haddace shi shafi ɗaya a rana, ni kuma zan kasance a gefenki da addu\'a da nasiha. Ba don in ɗora miki nauyi ba, sai don ina so Allah ya ɗaukaka ki, ya sa mu cikin waɗanda ya yi wa rahama.',k:'Buri mai kyau yana da sauƙi idan an yi shi a hankali, kuma tare. Ba matsi ba, sai tallafi.'},
- en:{t:'The Qur\'an, a page a day',p:'I also have a hope for you. I want you to draw close to the Qur\'an and memorise it one page a day, and I will be beside you with prayer and advice. Not to place a burden on you, but because I want Allah to raise you, and to place us among those He has shown mercy.',k:'A good goal is light when taken slowly and together. Not pressure, but support.'}},
-{n:'7',
- ha:{t:'Abin da muke riƙe',p:'Ƙauna mai ɗorewa tana buƙatar fiye da kalmomi masu daɗi. Tana buƙatar gaskiya, kyakkyawan hali, saurare, haƙuri, rahama da girmamawa, musamman a ranakun da abubuwa suka yi wuya.',k:'Mu faɗa wa juna gaskiya cikin ladabi, mu yi haƙuri, mu yafe. Wannan shi ne garkuwar mu.'},
- en:{t:'What we hold on to',p:'A lasting bond needs more than sweet words. It needs honesty, good character, listening, patience, mercy and respect, especially when days are difficult.',k:'Tell each other the truth with gentleness, be patient, and forgive. This is our shield.'}},
-{n:'8',
- ha:{t:'Hubbuna',p:'Na gina wannan app da hannuna. Ƙarami ne, amma yana ɗauke da addu\'a, dariya, waƙoƙi da tunawa, domin ki buɗe shi duk lokacin da kike kewata. Ba zai iya ɗaukar duk abin da nake ji ba. Babu app da zai iya. Amma shi ne mafi kyawun abin da hannuna zai iya ba ki.',k:'Ki yi backup a lokaci-lokaci (Saituna › Backup everything), ki kuma saka PIN domin sirrinmu ya tsira.'},
- en:{t:'Hubbuna',p:'I built this app with my own hands. It is small, but it holds prayer, laughter, songs and memories, so that you can open it whenever you miss me. It cannot hold all that I feel. No app can. But it is the best my hands can give you.',k:'Back up now and then (More › Backup everything) and set a PIN, so our little world stays safe and private.'}},
-{n:'9',
- ha:{t:'Gobenmu',p:'Gobe ba abin da app zai iya hasashe ba ne. Buri ne da muke tunkarar shi da niyya mai tsabta, addu\'a, zaɓi mai hikima da dogara ga Allah. In sha Allahu ba zan daina addu\'a ba: ƙaunarmu, addu\'o\'inmu, gobenmu. Allah ya sa duka ya zama alheri.',k:'Mu yi niyya mai kyau, mu yi addu\'a, mu yi aiki, mu bar sauran a hannun Allah.'},
- en:{t:'Our tomorrow',p:'The future is not something this app can predict. It is a hope to approach with sincere intentions, dua, wise choices and trust in Allah. God willing, I will never stop praying: our love, our prayers, our future. May all of it be in goodness.',k:'Make a sincere intention, pray, work, and leave the rest in Allah\'s hands.'}}
-];
