@@ -755,3 +755,51 @@ body:not(.dark) .chat-action-grid button,body:not(.dark) .chat-action-close{back
  .chat-page .chat-app{height:calc(100dvh - 150px);min-height:420px}
  .chat-page .chat-action-backdrop{position:fixed}
 }
+
+/* HUBBUNA visual corrections — remove repeated page banners and star wallpaper */
+body{background:var(--bg)!important;background-image:none!important}
+.app-page:not([data-page="home"]){background-image:none!important}
+.app-page:not([data-page="home"]) .section-heading,
+.app-page:not([data-page="home"]) .section-heading.sub{display:none!important}
+footer{display:none!important}
+.hero{background-image:linear-gradient(135deg,#1d0824,#4a1440 55%,#7e2a63)!important}
+.welcome-card,.profile-card,.set-card{background-image:none}
+
+/* Keep the messenger in HUBBUNA's midnight-rose and gold identity. */
+.chat-page{--wa-head:#241229;--wa-head-text:#f8ecef;--wa-muted:#c7b2c0;--wa-bg:#150a19;--wa-card:#241229;--wa-line:#483050;--wa-out:#5a1a47;--wa-in:#2b1a31;}
+.chat-page .chat-app{background:#150a19;border:1px solid #483050;box-shadow:0 18px 45px -18px rgba(0,0,0,.55)}
+.chat-page .chat-head,.chat-page .chat-bar,.chat-page .chat-bar.rec{background:linear-gradient(135deg,#240c29,#5a1a47)!important;color:#f8ecef}
+.chat-page .chat-title small{color:#e8d199!important}
+.chat-page .chat-list{background:#150a19!important;background-image:none!important}
+.chat-page .day-sep span{background:#2b1a31!important;color:#e8d199!important;border:1px solid #483050}
+.chat-page .bubble.me{background:linear-gradient(135deg,#5a1a47,#7e2a63)!important;color:#fff!important;border:1px solid #9b557e}
+.chat-page .bubble.her{background:#2b1a31!important;color:#f8ecef!important;border:1px solid #604366}
+.chat-page .b-meta,.chat-page .bubble.her .b-meta{color:#e1cbd8!important}
+.chat-page .bubble.me .tk.seen{color:#e8d199!important}
+.chat-page .chat-bar textarea,.chat-page .chat-search input{background:#2b1a31!important;color:#f8ecef!important;border:1px solid #604366!important}
+.chat-page .chat-bar textarea::placeholder,.chat-page .chat-search input::placeholder{color:#c7b2c0!important}
+.chat-page .c-ic{color:#e8d199!important}
+.chat-page .c-go{background:linear-gradient(135deg,#a37e2e,#e8d199)!important;color:#240c29!important}
+.chat-page .chat-menu{background:#241229!important;border:1px solid #604366!important}
+.chat-page .chat-menu button{color:#f8ecef!important}
+.chat-page .chat-menu button+button{border-color:#483050!important}
+.chat-page .chat-action-sheet{background:#241229!important;color:#f8ecef!important;border:1px solid #604366}
+.chat-page .chat-action-grid button,.chat-page .chat-action-close{background:#2b1a31!important;color:#f8ecef!important;border:1px solid #604366!important}
+.chat-page .chat-action-grid button:active,.chat-page .chat-action-grid button:hover{background:#5a1a47!important}
+.chat-page .b-more{opacity:.9;color:#e8d199!important}
+.chat-page .b-reply{border-left-color:#c6a15b!important}
+.chat-page .b-reply b{color:#e8d199!important}
+.chat-page .chat-search{background:#241229!important;border-color:#483050!important}
+.chat-page .chat-reply{background:#241229!important;color:#f8ecef!important;border-color:#483050!important}
+.chat-page .chat-empty{color:#c7b2c0!important}
+body:not(.dark) .chat-page{--wa-head:#241229;--wa-head-text:#f8ecef;--wa-muted:#c7b2c0;--wa-bg:#150a19;--wa-card:#241229;--wa-line:#483050;--wa-out:#5a1a47;--wa-in:#2b1a31}
+body:not(.dark) .chat-page .chat-title small{color:#e8d199!important}
+body:not(.dark) .chat-page .chat-menu{background:#241229!important;border-color:#604366!important}
+body:not(.dark) .chat-page .chat-menu button{color:#f8ecef!important}
+body:not(.dark) .chat-page .chat-list{background:#150a19!important}
+body:not(.dark) .chat-page .bubble.me{color:#fff!important}
+body:not(.dark) .chat-page .bubble.her{color:#f8ecef!important}
+body:not(.dark) .chat-page .chat-bar textarea{background:#2b1a31!important;color:#f8ecef!important}
+body:not(.dark) .chat-page .c-ic{color:#e8d199!important}
+.story-opening,.lock{background-image:linear-gradient(135deg,#1d0824,#4a1440 55%,#7e2a63)!important}
+.fh,.hero-orbit{display:none!important}

@@ -1,45 +1,25 @@
-HUBBUNA — CLEAN PAGES + PRIVATE CHAT UPDATE
+HUBBUNA — VISUAL CLEANUP AND CHAT ACTIONS UPDATE
 
-This update is based on the newly supplied Hubbuna.-main (3).zip.
+Appearance
+- Removed repeated page-heading/banner blocks from internal pages (Home landing page is retained).
+- Removed decorative star wallpaper from page backgrounds and story/lock panels.
+- Removed the repeated footer/branding panel.
+- Kept the existing navigation and each page's actual content and tools.
 
-VISUAL CLEANUP
-- Removed the repeated "JUST THE TWO OF US / Our Chat" heading from the Chat page.
-- Removed the global HUBBUNA promotional footer card from all pages.
-- Kept the main navigation/header and mobile navigation so users can still move between pages.
-- Kept the individual page titles/content; they are not repeated global banners.
+Chat appearance
+- Replaced WhatsApp-green chat colors with HUBBUNA midnight-rose, plum and gold colors.
+- Kept the familiar compact chat layout, message bubbles, status ticks, menu and composer.
 
-PRIVATE CHAT FEATURES
-- Search within the most recently loaded messages.
-- Reply with an encrypted reply preview.
-- Edit your own text messages.
-- Delete your own sent messages for both participants.
-- Forward a message within the same private conversation.
-- Add/change emoji reactions.
-- Hide a message locally on this device ("Hide for me").
-- Delivery and read receipts retained.
-- Data Saver option: loads 60 recent messages rather than 200, uses stronger photo compression, and limits voice notes to 35 seconds at a lower bitrate.
-- Photo lazy loading and asynchronous decoding.
+Message actions already included in this build
+- Tap a message or its three-dot button to open message actions.
+- Reply, forward a copy within this private two-person chat, copy, react, edit your own text, delete your own message for everyone, or hide a message on this device.
+- Forwarding is within this one private chat; this app does not currently have other chats/contacts to forward to.
+- Delete for everyone is available only for messages sent by the current user. Hide for me is local to this device.
 
-IMPORTANT FIRESTORE SECURITY
-- firestore.rules includes a safer update template: the receiver can update delivery/read receipts, either participant can add a small reaction field, and the sender can update only encrypted iv/ct fields for edits.
-- The rules file still contains placeholder email addresses. Do NOT deploy those placeholders. In Firebase Console, preserve your two real authorized email addresses in allowed() before publishing the updated rules. Until these update permissions are published, edit/reaction actions may be rejected by Firestore. Do not weaken the allowed() check.
-- Delete-for-everyone is available only for messages sent by the current user.
-- Hide-for-me is local to the current browser/device; it does not delete the other participant's copy.
-- Forwarding copies the selected content into the same private chat because this app currently has one private conversation.
+Other
+- Bumped the service-worker cache to v15 so the updated files can replace the previous cached shell.
+- Firebase configuration, chat encryption, existing pages, local storage features and navigation were preserved.
 
-LIMITATIONS
-- Search covers the currently loaded message window (60 in Data Saver, 200 otherwise), not the entire chat history.
-- No video/file attachments or voice/video calls are included.
-- Firebase configuration was not changed. The existing secret-phrase encryption, account authentication, app PIN, local gallery and backup code were retained.
-- The app still needs live testing on both phones. Syntax and archive checks do not prove that Firebase rules, network delivery, microphone permissions or every device browser will work.
-
-UPLOAD
-1. Extract the ZIP.
-2. Upload/replace the contents of Hubbuna.-main in the existing GitHub repository.
-3. Keep your live firebase-config.js unchanged.
-4. Before deploying firestore.rules in Firebase, replace the two placeholder emails with the exact two authorized account emails. Keep the allow-list restriction.
-5. Commit the update and wait for GitHub Pages deployment.
-6. Open the app once with internet and reload it so service-worker cache v14 installs.
-
-Suggested commit message:
-Clean pages and improve private chat
+Testing
+- JavaScript syntax checks passed for app.js, chat.js and sw.js.
+- Live two-device Firebase behavior still needs to be tested on both phones after deployment.
