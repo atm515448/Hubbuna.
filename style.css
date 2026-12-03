@@ -803,3 +803,6 @@ body:not(.dark) .chat-page .chat-bar textarea{background:#2b1a31!important;color
 body:not(.dark) .chat-page .c-ic{color:#e8d199!important}
 .story-opening,.lock{background-image:linear-gradient(135deg,#1d0824,#4a1440 55%,#7e2a63)!important}
 .fh,.hero-orbit{display:none!important}
+
+/* Story page: clearly separate the Love Story from the chapters below it. */
+.story-chapters-heading{margin:2rem 0 1rem;padding-top:1.25rem;border-top:1px solid var(--line,rgba(214,180,105,.35));text-align:center}.story-chapters-heading h3{margin:.25rem 0;font-family:var(--serif,Georgia,serif);font-size:clamp(1.6rem,5vw,2.2rem);color:var(--gold,#d8bd7b)}.story-chapters-heading p{margin:.35rem auto;max-width:42rem}
