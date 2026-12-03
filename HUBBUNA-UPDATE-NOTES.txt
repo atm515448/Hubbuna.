@@ -1,30 +1,45 @@
-HUBBUNA CHAT — UPDATE NOTES
+HUBBUNA — CLEAN PAGES + PRIVATE CHAT UPDATE
 
-This package is based on the supplied Hubbuna.-main (2).zip. It preserves the existing app pages, Firebase configuration, Firestore rules, local PIN lock, local media/gallery, backups, translations, and service-worker structure.
+This update is based on the newly supplied Hubbuna.-main (3).zip.
 
-Included in this update:
-- Explicit Firebase LOCAL auth persistence (already present in this source version; retained).
-- Chat message search across the currently loaded recent message window.
-- Reply to a message (reply preview is encrypted as part of the message payload).
+VISUAL CLEANUP
+- Removed the repeated "JUST THE TWO OF US / Our Chat" heading from the Chat page.
+- Removed the global HUBBUNA promotional footer card from all pages.
+- Kept the main navigation/header and mobile navigation so users can still move between pages.
+- Kept the individual page titles/content; they are not repeated global banners.
+
+PRIVATE CHAT FEATURES
+- Search within the most recently loaded messages.
+- Reply with an encrypted reply preview.
 - Edit your own text messages.
-- Delete your own messages (existing behaviour retained).
-- Forward a message into the same private conversation.
-- Add/change your own emoji reaction (stored inside the encrypted message payload).
-- Data Saver toggle in the chat menu: loads 60 recent messages instead of 200, compresses new photos more aggressively, and lowers voice-note bitrate / maximum duration.
-- Lazy image loading and async image decoding.
-- Service worker cache version bumped to v13.
+- Delete your own sent messages for both participants.
+- Forward a message within the same private conversation.
+- Add/change emoji reactions.
+- Hide a message locally on this device ("Hide for me").
+- Delivery and read receipts retained.
+- Data Saver option: loads 60 recent messages rather than 200, uses stronger photo compression, and limits voice notes to 35 seconds at a lower bitrate.
+- Photo lazy loading and asynchronous decoding.
 
-Important limitations:
-- The existing 4-digit app PIN is a local privacy screen. It is not end-to-end encryption for the whole website and does not encrypt local backups.
-- Message search searches only the messages currently loaded (60 in Data Saver, 200 otherwise).
-- Photos and voice notes continue using the existing encrypted Firestore document approach. Video and arbitrary file attachments, cloud profile-photo storage, and voice/video calls are not included because this project currently has no configured Firebase Storage/call infrastructure or corresponding security rules. Enabling these safely requires a separate Storage setup and rules; this package does not invent or overwrite those settings.
-- Firebase configuration and firestore.rules were intentionally not changed.
+IMPORTANT FIRESTORE SECURITY
+- firestore.rules includes a safer update template: the receiver can update delivery/read receipts, either participant can add a small reaction field, and the sender can update only encrypted iv/ct fields for edits.
+- The rules file still contains placeholder email addresses. Do NOT deploy those placeholders. In Firebase Console, preserve your two real authorized email addresses in allowed() before publishing the updated rules. Until these update permissions are published, edit/reaction actions may be rejected by Firestore. Do not weaken the allowed() check.
+- Delete-for-everyone is available only for messages sent by the current user.
+- Hide-for-me is local to the current browser/device; it does not delete the other participant's copy.
+- Forwarding copies the selected content into the same private chat because this app currently has one private conversation.
 
-Upload:
-1. Extract this ZIP.
-2. In the existing GitHub repository, upload/replace the project files from the Hubbuna-main folder (keep the repository's existing firebase-config.js and firestore.rules unchanged if your live versions differ).
-3. Commit the update and wait for GitHub Pages to deploy.
-4. On the phone, close and reopen HUBBUNA with internet once so the v13 service worker cache installs.
+LIMITATIONS
+- Search covers the currently loaded message window (60 in Data Saver, 200 otherwise), not the entire chat history.
+- No video/file attachments or voice/video calls are included.
+- Firebase configuration was not changed. The existing secret-phrase encryption, account authentication, app PIN, local gallery and backup code were retained.
+- The app still needs live testing on both phones. Syntax and archive checks do not prove that Firebase rules, network delivery, microphone permissions or every device browser will work.
 
-Recommended commit message:
-Improve private chat, add Data Saver and message actions
+UPLOAD
+1. Extract the ZIP.
+2. Upload/replace the contents of Hubbuna.-main in the existing GitHub repository.
+3. Keep your live firebase-config.js unchanged.
+4. Before deploying firestore.rules in Firebase, replace the two placeholder emails with the exact two authorized account emails. Keep the allow-list restriction.
+5. Commit the update and wait for GitHub Pages deployment.
+6. Open the app once with internet and reload it so service-worker cache v14 installs.
+
+Suggested commit message:
+Clean pages and improve private chat

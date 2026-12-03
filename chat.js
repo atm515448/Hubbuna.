@@ -20,6 +20,9 @@ if(!configured){show('chatSetup');return}
 let auth,store,me=null,role=LS.get('hb_chat_role')||'habiby',key=null;
 let unsubMsg=null,unsubStatus=null,started=false;
 let items=[],plain=new Map(),nodes=new Map(),firstLoad=true,unread=0;
+let selectedMessage=null,replyTo=null,editId=null,searchTerm='',dataSaver=LS.get('hb_data_saver')==='1';
+let hiddenMessages=(()=>{try{return new Set(JSON.parse(LS.get('hb_hidden_messages')||'[]'))}catch(e){return new Set()}})();
+const saveHidden=()=>LS.set('hb_hidden_messages',JSON.stringify([...hiddenMessages]));
 let statusDocs={},lastTyping=0,presenceTimer=null,statusTimer=null;
 const otherName=()=>role==='habiby'?'Habibaty':'Habiby';
 const chatPage=()=>document.querySelector('.app-page[data-page="chat"]');
@@ -101,7 +104,7 @@ function openChat(){
   $('chatWho').textContent=otherName();$('chatAvatar').textContent=role==='habiby'?'خ':'أ';
   if(started)return;started=true;
   const root=store.collection('chat').doc('main');
-  unsubMsg=root.collection('messages').orderBy('ts','desc').limit(200).onSnapshot({includeMetadataChanges:true},onMessages,err=>{console.error(err);say(T('Chat cannot reach the server. Check the Firestore rules.','Hira ba ta iya isa ga sabar ba. Ka duba dokokin Firestore.'))});
+  unsubMsg=root.collection('messages').orderBy('ts','desc').limit(dataSaver?60:200).onSnapshot({includeMetadataChanges:true},onMessages,err=>{console.error(err);say(T('Chat cannot reach the server. Check the Firestore rules.','Hira ba ta iya isa ga sabar ba. Ka duba dokokin Firestore.'))});
   unsubStatus=root.collection('status').onSnapshot(s=>{statusDocs={};s.forEach(d=>{statusDocs[d.id]=d.data({serverTimestamps:'estimate'})});paintStatus()});
   ping();presenceTimer=setInterval(()=>{if(!document.hidden)ping()},45000);statusTimer=setInterval(paintStatus,15000);
 }
@@ -170,44 +173,100 @@ function ticks(i){
 }
 function bodyHTML(p){
   if(!p)return '<em class="locked">🔒 '+T("Can't open this message","Ba a iya buɗe wannan saƙon ba")+'</em>';
-  if(p.k==='img')return '<img class="b-img" alt="photo" src="'+esc(p.src)+'">'+(p.t?'<p>'+esc(p.t).replace(/\n/g,'<br>')+'</p>':'');
-  if(p.k==='voice')return '<div class="b-voice"><span>🎙️ '+Math.floor((p.dur||0)/60)+':'+pad((p.dur||0)%60)+'</span><audio controls preload="metadata" src="'+esc(p.src)+'"></audio></div>';
-  return '<p>'+esc(p.t||'').replace(/\n/g,'<br>')+'</p>';
+  let html='';
+  if(p.forwarded)html+='<div class="b-forwarded">↪ Forwarded</div>';
+  if(p.replyText)html+='<div class="b-reply"><b>Replying to</b><span>'+esc(p.replyText).slice(0,500)+'</span></div>';
+  if(p.k==='img')html+='<img class="b-img" loading="lazy" decoding="async" alt="photo" src="'+esc(p.src)+'">'+(p.t?'<p>'+esc(p.t).replace(/\n/g,'<br>')+'</p>':'');
+  else if(p.k==='voice')html+='<div class="b-voice"><span>🎙️ '+Math.floor((p.dur||0)/60)+':'+pad((p.dur||0)%60)+'</span><audio controls preload="metadata" src="'+esc(p.src)+'"></audio></div>';
+  else html+='<p>'+esc(p.t||'').replace(/\n/g,'<br>')+'</p>';
+  
+  return html;
 }
 function makeNode(i){
   const mine=i.d.from===me.uid,el=document.createElement('div');
   el.className='bubble '+(mine?'me':'her');el.dataset.id=i.id;
-  el.innerHTML='<div class="b-body">'+bodyHTML(plain.get(i.id))+'</div><div class="b-meta"><span class="b-time"></span>'+(mine?'<span class="b-tick"></span><button type="button" class="b-del" aria-label="Delete">🗑</button>':'')+'</div>';
+  el.innerHTML='<div class="b-body">'+bodyHTML(plain.get(i.id))+(i.d.reaction?'<span class="b-reaction">'+esc(i.d.reaction)+'</span>':'')+'</div><div class="b-meta"><span class="b-time"></span>'+(mine?'<span class="b-tick"></span>':'')+'<button type="button" class="b-more" aria-label="Message options">⋮</button></div>';
   return el;
 }
 function paint(){
   const box=$('chatList'),near=box.scrollHeight-box.scrollTop-box.clientHeight<140;
   const frag=document.createDocumentFragment();let last='',bad=0,fromHer=0;
   items.forEach(i=>{
+    if(hiddenMessages.has(i.id))return;
+    const p=plain.get(i.id);
+    const hay=(p?[(p.t||''),(p.replyText||'')]:[]).join(' ').toLowerCase();
+    if(searchTerm&&!hay.includes(searchTerm))return;
     const dt=i.d.ts&&i.d.ts.toDate?i.d.ts.toDate():new Date();
     const lab=dayLabel(dt);if(lab!==last){const s=document.createElement('div');s.className='day-sep';s.innerHTML='<span>'+esc(lab)+'</span>';frag.appendChild(s);last=lab}
     let el=nodes.get(i.id);if(!el){el=makeNode(i);nodes.set(i.id,el)}
     el.querySelector('.b-time').textContent=tm(dt);
     const tk=el.querySelector('.b-tick');if(tk)tk.innerHTML=ticks(i);
-    if(i.d.from!==me.uid){fromHer++;if(!plain.get(i.id))bad++}
+    if(i.d.from!==me.uid){fromHer++;if(!p)bad++}
     frag.appendChild(el);
   });
   for(const id of [...nodes.keys()])if(!items.some(i=>i.id===id))nodes.delete(id);
   box.replaceChildren(frag);
-  $('chatEmpty').hidden=items.length>0;
+  $('chatEmpty').hidden=items.length>0&&!searchTerm;
+  if(searchTerm&&frag.childNodes.length===0){$('chatEmpty').hidden=false;$('chatEmpty').textContent=T('No matching messages.','Ba a sami saƙon da ya dace ba.')}
+  else $('chatEmpty').textContent=T('Say salaam to start our chat 💌','A fara hirar da sallama 💌');
   $('chatWarn').hidden=!(fromHer&&bad===fromHer);
   const lastMine=items.length&&items[items.length-1].d.from===me.uid;
   if(near||firstLoad||lastMine)box.scrollTop=box.scrollHeight;
 }
+function messageText(id){
+  const p=plain.get(id);if(!p)return 'Encrypted message';
+  if(p.k==='img')return 'Photo';
+  if(p.k==='voice')return 'Voice message';
+  return p.t||'Message';
+}
+function openActions(id){
+  selectedMessage=items.find(x=>x.id===id);if(!selectedMessage)return;
+  $('chatActionTitle').textContent=messageText(id).slice(0,90);
+  const mine=selectedMessage.d.from===me.uid,p=plain.get(id);
+  $('chatActionBackdrop').querySelector('[data-action="edit"]').hidden=!(mine&&p&&p.k==='text');
+  $('chatActionBackdrop').querySelector('[data-action="delete"]').hidden=!mine;
+  $('chatActionBackdrop').hidden=false;
+}
 $('chatList').addEventListener('click',e=>{
   const img=e.target.closest('.b-img');if(img){$('chatLight').querySelector('img').src=img.src;$('chatLight').hidden=false;return}
-  const del=e.target.closest('.b-del');
-  if(del){const id=del.closest('.bubble').dataset.id;if(confirm('Delete this message for both of us?'))store.collection('chat').doc('main').collection('messages').doc(id).delete().catch(()=>say(T('Could not delete.','Ba a iya gogewa ba.')));return}
-  if(e.target.closest('audio'))return;
-  const b=e.target.closest('.bubble.me');document.querySelectorAll('.bubble.sel').forEach(x=>x!==b&&x.classList.remove('sel'));if(b)b.classList.toggle('sel');
+  const more=e.target.closest('.b-more');if(more){openActions(more.closest('.bubble').dataset.id);return}
+  const b=e.target.closest('.bubble');if(b)openActions(b.dataset.id);
 });
+let pressTimer=null;
+$('chatList').addEventListener('touchstart',e=>{
+  const b=e.target.closest('.bubble');if(!b)return;
+  pressTimer=setTimeout(()=>openActions(b.dataset.id),520);
+},{passive:true});
+['touchend','touchmove','touchcancel'].forEach(ev=>$('chatList').addEventListener(ev,()=>clearTimeout(pressTimer),{passive:true}));
+$('chatList').addEventListener('contextmenu',e=>{const b=e.target.closest('.bubble');if(b){e.preventDefault();openActions(b.dataset.id)}});
 $('chatLight').addEventListener('click',()=>{$('chatLight').hidden=true});
-
+$('chatActionClose').onclick=()=>{$('chatActionBackdrop').hidden=true;selectedMessage=null};
+$('chatActionBackdrop').addEventListener('click',e=>{if(e.target===$('chatActionBackdrop'))$('chatActionClose').click()});
+function setReply(id){
+  replyTo=id;const p=plain.get(id);$('chatReplyText').textContent='Replying to: '+messageText(id).slice(0,120);$('chatReply').hidden=false;$('chatInput').focus();
+}
+$('chatReplyCancel').onclick=()=>{replyTo=null;$('chatReply').hidden=true};
+$('chatActionBackdrop').addEventListener('click',async e=>{
+  const btn=e.target.closest('[data-action]');if(!btn||!selectedMessage)return;
+  const action=btn.dataset.action,it=selectedMessage,id=it.id,p=plain.get(id),mine=it.d.from===me.uid;
+  $('chatActionClose').click();
+  try{
+    if(action==='reply'){setReply(id);return}
+    if(action==='copy'){const txt=messageText(id);if(navigator.clipboard)await navigator.clipboard.writeText(txt);else say(T('Copy is not available in this browser.','Ba a iya copy a wannan browser ba.'));return}
+    if(action==='forward'){await sendPayload({...p,forwarded:true});say(T('Forwarded in this chat.','An tura saƙon a wannan hira.'));return}
+    if(action==='hide'){hiddenMessages.add(id);saveHidden();paint();return}
+    if(action==='delete'){if(confirm(T('Delete this message for both of you?','A goge wannan saƙo daga wayoyinku biyu?'))){await it.ref.delete();say(T('Message deleted.','An goge saƙon.'))}return}
+    if(action==='edit'&&mine&&p&&p.k==='text'){editId=id;$('chatInput').value=p.t||'';$('chatReplyText').textContent='Editing your message';$('chatReply').hidden=false;$('chatInput').focus();return}
+    if(action==='react'){
+      const next=prompt(T('Choose a reaction: ❤️ 😂 🥰 👍 😢 🤲','Zaɓi emoji: ❤️ 😂 🥰 👍 😢 🤲'),p.reaction||'❤️');
+      if(!next)return;
+      const updated={...p,reaction:next.slice(0,8)};
+      const sealed=await seal(updated);
+      await it.ref.update({iv:sealed.iv,ct:sealed.ct});
+      plain.set(id,updated);paint();return;
+    }
+  }catch(err){console.error(err);say(T('This action was blocked. Check your Firestore rules.','An hana wannan aiki. Duba dokokin Firestore.'))}
+});
 /* ---------- typing and "last seen" ---------- */
 function paintStatus(){
   const other=Object.entries(statusDocs).find(([id])=>me&&id!==me.uid),el=$('chatState');
@@ -229,8 +288,12 @@ async function sendPayload(p){
   if(!key||!me)return;
   const s=await seal(p);
   if(s.ct.length>900000){say(T('That file is too big to send.','Wannan fayil ya yi girma da yawa.'));return}
-  store.collection('chat').doc('main').collection('messages').add({from:me.uid,role,kind:p.k,iv:s.iv,ct:s.ct,ts:firebase.firestore.FieldValue.serverTimestamp(),delivered:false,seen:false})
-    .catch(err=>{console.error(err);say(T('Message not sent. Check your connection.','Ba a aika saƙon ba. Ka duba haɗin intanet.'))});
+  if(editId){
+    const target=items.find(x=>x.id===editId);
+    if(target){await target.ref.update({iv:s.iv,ct:s.ct});plain.set(editId,p);nodes.delete(editId);editId=null;replyTo=null;$('chatReply').hidden=true;paint();return}
+  }
+  if(replyTo){const rp=plain.get(replyTo);p.replyText=rp?(rp.t||messageText(replyTo)).slice(0,180):'Message';replyTo=null;$('chatReply').hidden=true}
+  await store.collection('chat').doc('main').collection('messages').add({from:me.uid,role,kind:p.k,iv:s.iv,ct:s.ct,ts:firebase.firestore.FieldValue.serverTimestamp(),delivered:false,seen:false});
 }
 const inp=$('chatInput');
 function syncBtn(){const has=inp.value.trim().length>0;$('chatSend').hidden=!has;$('chatMic').hidden=has;inp.style.height='auto';inp.style.height=Math.min(inp.scrollHeight,120)+'px'}
@@ -247,14 +310,14 @@ $('chatPhoto').addEventListener('change',async e=>{
   catch(err){console.error(err);say(T('Could not use that photo.','Ba a iya amfani da wannan hoton ba.'))}
 });
 async function shrink(file){
-  const bmp=await createImageBitmap(file);let max=1000,q=.72,out='';
+  const bmp=await createImageBitmap(file);let max=dataSaver?640:1000,q=dataSaver?.52:.72,out='';
   for(let t=0;t<8;t++){
     const k=Math.min(1,max/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');
     c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
     c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);out=c.toDataURL('image/jpeg',q);
     if(out.length<480000)break;q-=.1;if(q<.4){q=.65;max*=.75}
   }
-  return out;
+  if(bmp.close)bmp.close();return out;
 }
 
 /* voice notes */
@@ -264,7 +327,7 @@ $('chatMic').onclick=async()=>{
   if(!navigator.mediaDevices||!window.MediaRecorder){say(T('Voice notes are not supported on this phone.','Wannan wayar ba ta goyon bayan saƙon murya.'));return}
   try{recStream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){say(T('Allow the microphone to send voice notes.','Ka ba da izinin makirufo don aika saƙon murya.'));return}
   const mime=['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(m=>MediaRecorder.isTypeSupported(m))||'';
-  rec=new MediaRecorder(recStream,mime?{mimeType:mime,audioBitsPerSecond:24000}:{audioBitsPerSecond:24000});
+  rec=new MediaRecorder(recStream,mime?{mimeType:mime,audioBitsPerSecond:dataSaver?16000:24000}:{audioBitsPerSecond:dataSaver?16000:24000});
   recChunks=[];recCancel=false;rec.ondataavailable=e=>e.data.size&&recChunks.push(e.data);
   rec.onstop=async()=>{
     recStream.getTracks().forEach(t=>t.stop());clearInterval(recTick);$('chatBar').hidden=false;$('chatRec').hidden=true;
@@ -275,7 +338,7 @@ $('chatMic').onclick=async()=>{
     sendPayload({k:'voice',src,dur});
   };
   rec.start();recT0=Date.now();$('chatBar').hidden=true;$('chatRec').hidden=false;$('recTime').textContent='0:00';
-  recTick=setInterval(()=>{const s=Math.round((Date.now()-recT0)/1000);$('recTime').textContent=fmt(s);if(s>=90)rec.stop()},500);
+  recTick=setInterval(()=>{const s=Math.round((Date.now()-recT0)/1000);$('recTime').textContent=fmt(s);if(s>=(dataSaver?35:90))rec.stop()},500);
 };
 $('recSend').onclick=()=>{if(rec&&rec.state!=='inactive')rec.stop()};
 $('recCancel').onclick=()=>{recCancel=true;if(rec&&rec.state!=='inactive')rec.stop()};
@@ -290,6 +353,12 @@ $('chatNotif').onclick=async()=>{
 $('chatPhraseChange').onclick=$('chatWarnBtn').onclick=()=>{LS.del('hb_chat_phrase');stop();show('chatLogin');prefill();$('chatPhrase').value='';$('chatPhrase').focus()};
 $('chatOut').onclick=async()=>{LS.del('hb_chat_phrase');stop();try{await auth.signOut()}catch(e){}show('chatLogin');prefill()};
 
+$('chatSearchToggle').onclick=()=>{$('chatSearch').hidden=false;$('chatSearchInput').focus()};
+$('chatSearchClose').onclick=()=>{$('chatSearch').hidden=true;$('chatSearchInput').value='';searchTerm='';paint()};
+$('chatSearchInput').addEventListener('input',e=>{searchTerm=e.target.value.trim().toLowerCase();paint()});
+function updateSaverLabel(){$('chatDataSaver').textContent='Data Saver: '+(dataSaver?'On':'Off')}
+$('chatDataSaver').onclick=()=>{dataSaver=!dataSaver;LS.set('hb_data_saver',dataSaver?'1':'0');updateSaverLabel();say(dataSaver?T('Data Saver enabled. Reopen chat to load fewer messages.','An kunna Data Saver. Sake buɗe hira don rage saƙonnin da ake lodawa.'):T('Data Saver disabled.','An kashe Data Saver.'));if(started){stop();openChat()}};
+updateSaverLabel();
 syncBtn();
 show('chatLogin');
 boot();

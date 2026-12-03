@@ -36,18 +36,38 @@
 <div class="section-heading sub"><span class="eyebrow">More of us</span><h2>Our moments</h2><p>The little moments we want to remember, in our own words.</p></div>
 <div class="chapter-grid" id="memoryList"></div><form id="memoryForm" class="form-card"><h3>Add a moment to our story</h3><label for="memoryTitle">Title</label><input id="memoryTitle" placeholder="e.g. A conversation we still remember" required maxlength="80"><label for="memoryText">What happened?</label><textarea id="memoryText" placeholder="Write the memory in your own words..." required maxlength="1000"></textarea><button class="primary-btn" type="submit">Save this memory ♡</button></form></section>
 
-<section class="section app-page chat-page" data-page="chat" id="chat"><div class="section-heading"><span class="eyebrow">Just the two of us</span><h2>Our Chat</h2><p>Private messages between Habiby and Habibaty.</p></div>
+<section class="section app-page chat-page" data-page="chat" id="chat">
 <article class="form-card" id="chatSetup" hidden><h3>Chat is not switched on yet</h3><p>Chat needs a free online service (Firebase) to carry messages between your two phones. Follow SETUP-CHAT.md in the app folder, then paste the settings into firebase-config.js.</p></article>
 <form class="form-card" id="chatLogin" hidden><h3>Sign in to our chat</h3><p class="privacy-note">You only need your email and password the first time on this device. HUBBUNA will remember your sign-in. Set a 4-digit app PIN in More → Settings to protect the app when you reopen it.</p><label>I am</label><div class="role-pick"><label class="role"><input type="radio" name="chatRole" value="habiby" checked><span>Habiby</span></label><label class="role"><input type="radio" name="chatRole" value="habibaty"><span>Habibaty</span></label></div><label for="chatEmail">Email</label><input id="chatEmail" type="email" autocomplete="username" required><label for="chatPass">Password</label><input id="chatPass" type="password" autocomplete="current-password" required><label for="chatPhrase">Our secret phrase</label><input id="chatPhrase" type="password" autocomplete="off" required placeholder="At least 6 characters"><p class="login-msg" id="loginMsg" data-notr></p><button class="primary-btn" type="submit" id="chatLoginBtn">Sign in</button></form>
 <div class="chat-app" id="chatApp" hidden>
-<div class="chat-head"><div class="chat-avatar" id="chatAvatar" data-notr>خ</div><div class="chat-title"><b id="chatWho" data-notr></b><small id="chatState" data-notr></small></div><button type="button" class="chat-menu-btn" id="chatMenuBtn" aria-label="Menu">⋮</button><div class="chat-menu" id="chatMenu" hidden><button type="button" id="chatNotif">Turn on notifications</button><button type="button" id="chatPhraseChange">Change secret phrase</button><button type="button" id="chatOut">Sign out</button></div></div>
+<div class="chat-head"><div class="chat-avatar" id="chatAvatar" data-notr>خ</div><div class="chat-title"><b id="chatWho" data-notr></b><small id="chatState" data-notr></small></div><button type="button" class="chat-menu-btn" id="chatMenuBtn" aria-label="Menu">⋮</button><div class="chat-menu" id="chatMenu" hidden>
+<button type="button" id="chatSearchToggle">Search messages</button>
+<button type="button" id="chatDataSaver">Data Saver: Off</button>
+<button type="button" id="chatNotif">Turn on notifications</button>
+<button type="button" id="chatPhraseChange">Change secret phrase</button>
+<button type="button" id="chatOut">Sign out</button></div></div>
+<div class="chat-search" id="chatSearch" hidden><input id="chatSearchInput" type="search" placeholder="Search recent messages…"><button type="button" id="chatSearchClose" aria-label="Close search">×</button></div>
 <div class="chat-warn" id="chatWarn" hidden><span>These messages cannot be opened. Check that the secret phrase is the same on both phones.</span><button type="button" id="chatWarnBtn">Change phrase</button></div>
 <div class="chat-list" id="chatList" data-notr></div>
 <p class="chat-empty" id="chatEmpty">Say salaam to start our chat 💌</p>
+<div class="chat-reply" id="chatReply" hidden><span id="chatReplyText"></span><button type="button" id="chatReplyCancel" aria-label="Cancel reply">×</button></div>
 <div class="chat-bar" id="chatBar"><button type="button" class="c-ic" id="chatAttach" aria-label="Send photo">📎</button><textarea id="chatInput" rows="1" placeholder="Write a message…" maxlength="2000"></textarea><button type="button" class="c-go" id="chatSend" aria-label="Send" hidden>➤</button><button type="button" class="c-go" id="chatMic" aria-label="Voice note">🎙️</button></div>
 <div class="chat-bar rec" id="chatRec" hidden><button type="button" class="c-ic" id="recCancel" aria-label="Cancel">🗑</button><span class="rec-dot">●</span><b id="recTime" data-notr>0:00</b><span class="rec-txt">Recording…</span><button type="button" class="c-go" id="recSend" aria-label="Send voice note">➤</button></div>
 <input type="file" id="chatPhoto" accept="image/*" hidden>
 <div class="chat-light" id="chatLight" hidden><img alt="photo"></div>
+<div class="chat-action-backdrop" id="chatActionBackdrop" hidden>
+<div class="chat-action-sheet" role="dialog" aria-modal="true" aria-label="Message actions">
+<div class="chat-action-title" id="chatActionTitle">Message</div>
+<div class="chat-action-grid">
+<button type="button" data-action="reply">↩ Reply</button>
+<button type="button" data-action="forward">➦ Forward</button>
+<button type="button" data-action="copy">▢ Copy</button>
+<button type="button" data-action="react">❤️ React</button>
+<button type="button" data-action="edit">✎ Edit</button>
+<button type="button" data-action="delete">🗑 Delete</button>
+<button type="button" data-action="hide">Hide for me</button>
+</div><button type="button" class="chat-action-close" id="chatActionClose">Cancel</button>
+</div></div>
 </div></section>
 
 <section class="section app-page" data-page="days" id="days"><div class="section-heading"><span class="eyebrow">Counting the days that matter</span><h2>Our Days</h2><p>Add your real dates — an anniversary, a birthday, a day to look forward to — and see how many days to go.</p></div><div id="daysList" class="days-grid"></div><form id="dayForm" class="form-card"><h3>Add a special day</h3><label for="dayTitle">What is the day?</label><input id="dayTitle" placeholder="e.g. Khadijah's birthday" required maxlength="60"><label for="dayDate">Date</label><input id="dayDate" type="date" required><label class="check"><input id="dayYearly" type="checkbox" checked> Repeat every year</label><button class="primary-btn" type="submit">Save this day ♡</button></form></section>
@@ -79,7 +99,7 @@
 <article class="set-card wide"><h3>Other options</h3><p>Text-only export, or clear saved text. Photos are never deleted by this.</p><div class="button-row"><button id="exportData" class="secondary-btn">Export text only</button><button id="clearData" class="danger-btn">Clear text data</button></div></article>
 </div><p class="privacy-note" style="text-align:center">Everything is stored in this browser on this device — there is no account or cloud sync. The PIN is a privacy screen, not encryption, and backup files are not locked, so keep them safe.</p></section>
 </main>
-<footer><div class="footer-heart">♥</div><h2>HUBBUNA · حُبُّنَا</h2><p>Our Love, Our Prayers, Our Future.</p><small>Created by Abdussalam Tahir Malumfashi · ATM Digital Solutions &amp; Services</small></footer>
+
 <nav class="mobile-dock" aria-label="Quick navigation"><a class="active" href="#home" data-route="home"><svg class="ic"><use href="#i-home"/></svg>Home</a><a href="#chat" data-route="chat"><svg class="ic"><use href="#i-chat"/></svg>Chat</a><a href="#story" data-route="story"><svg class="ic"><use href="#i-story"/></svg>Story</a><a href="#funny" data-route="funny"><svg class="ic"><use href="#i-smile"/></svg>Laugh</a><a href="#gallery" data-route="gallery"><svg class="ic"><use href="#i-photo"/></svg>Photos</a><a href="#poems" data-route="poems"><svg class="ic"><use href="#i-music"/></svg>Songs</a><a href="#more" data-route="more"><svg class="ic"><use href="#i-more"/></svg>More</a></nav>
 <div class="viewer" id="viewer" hidden><button class="v-close" id="vClose" aria-label="Close">×</button><button class="v-nav prev" id="vPrev" aria-label="Previous photo">‹</button><figure><img id="vImg" alt="Our photo"><figcaption><input id="vCaption" maxlength="80" placeholder="Add a caption…"><button class="primary-btn" id="vSave">Save caption</button></figcaption></figure><button class="v-nav next" id="vNext" aria-label="Next photo">›</button></div>
 <div class="lock" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle"><div class="lock-inner"><div class="lock-mark">ح</div><h2 id="lockTitle">Enter PIN</h2><p id="lockMsg">Welcome back ♡</p><div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i></div><div class="keypad" id="keypad"><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button class="k-empty" id="lockCancel" aria-label="Cancel">✕</button><button data-k="0">0</button><button id="lockBack" aria-label="Delete">⌫</button></div></div></div>

@@ -15,12 +15,25 @@ service cloud.firestore {
       allow read: if allowed();
       allow create: if allowed()
         && request.resource.data.from == request.auth.uid
-        && request.resource.data.keys().hasOnly(['from','role','kind','iv','ct','ts','delivered','seen'])
+        && request.resource.data.keys().hasOnly(['from','role','kind','iv','ct','ts','delivered','seen','reaction'])
         && request.resource.size() < 1000000;
-      // the other person may only change delivered / seen
-      allow update: if allowed()
-        && resource.data.from != request.auth.uid
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['delivered','seen','seenAt']);
+      // The receiver may update delivery/read receipts only.
+      // The sender may edit their encrypted message body or reaction only;
+      // sender, role, timestamp and document identity cannot be changed.
+      allow update: if allowed() && (
+        (resource.data.from != request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['delivered','seen','seenAt']))
+        ||
+        (resource.data.from == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['iv','ct'])
+          && request.resource.data.iv is string
+          && request.resource.data.ct is string
+          && request.resource.size() < 1000000)
+        ||
+        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reaction'])
+          && request.resource.data.reaction is string
+          && request.resource.data.reaction.size() <= 8)
+      );
       // you can delete only your own messages
       allow delete: if allowed() && resource.data.from == request.auth.uid;
     }

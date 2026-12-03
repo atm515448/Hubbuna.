@@ -9,7 +9,7 @@ A private, mobile-first romantic and Islamic-inspired keepsake app for **Abdussa
 - Redesigned responsive interface with larger phone-friendly typography, stronger plum/rose/gold palette, spacious cards and mobile bottom navigation.
 - Page-based navigation so each area opens separately, with compact consistent cards and responsive two-column layouts on larger screens.
 - Poems & Sweet Words page with five original short poems.
-- Our Story section built around the facts actually provided: both names, Kunyas, nicknames (Habiby and Habibaty), the purpose of HUBBUNA, relationship values and hopes. It does not invent a meeting date or events. Add genuine memories in your own words.
+- Our Story section contains the first-person love letter and space for genuine moments added by the two users. It does not invent a meeting date or events.
 - Love notes, Hausa Smile Corner, private photo gallery, Qur'anic duas, dark mode and PWA install prompt.
 - Export/restore options for photos and export for text data.
 - **Our Days**: add real dates (anniversaries, birthdays) and see days to go; the next one shows on Home.
@@ -19,7 +19,7 @@ A private, mobile-first romantic and Islamic-inspired keepsake app for **Abdussa
 
 - **v7**: profile cards and an Our Identity table, seven original Hausa/English love songs (including *Khadijah – Adɗu'ata* and *Habibaty – My Prayer For You*), Hausa-English love messages with Copy/Share, Arabic love words, an expanded Dua Corner (protection, health, knowledge, provision, family) and a private music player.
 
-- **v10**: Our Story is now nine chapters in Habiby's voice (names, Habibaty, morning prayers, the visit, messages, the Qur'an hope, values, the app, tomorrow), each with an "Important" note beneath it; the full letter is below. Old narrator-style cards saved by earlier versions are removed automatically.
+- The former nine-chapter promotional Story cards have been removed; the Story page keeps the letter and user-added moments.
 - **v8**: the app now speaks in Habiby's own voice. Laugh & Learn has 22 long Hausa stories (funny, love, compassion, learning, awareness) with save, share, copy and Surprise me. Our Story is a first-person love letter in Hausa and English. Added Message of the day, a full-screen photo viewer with captions, and PNG app icons.
 
 - **v9**: Hausa/English language switch for the whole app (button in the top bar; the choice is remembered) and six more original songs (13 in total) with Hausa, English and Arabic filters.
@@ -35,8 +35,15 @@ Created by **Abdussalam Tahir Malumfashi**
 **ATM Digital Solutions & Services**
 
 ## v10
-- Our Story is now nine short chapters in Habiby's own voice (Hausa and English), each with a "Muhimmi / Important" note. The old narrator-style cards are removed automatically from saved moments.
 
 ## v11 Chat
 - New Chat page: private chat between Habiby and Habibaty over Firebase (data/Wi-Fi), end-to-end locked with a shared secret phrase, photos, voice notes, ticks (sent/delivered/seen), typing and last seen.
 - Needs one-time setup: see SETUP-CHAT.md, firestore.rules and firebase-config.js.
+
+
+## Latest private-chat and layout update
+- Removed the repeated Chat-page heading banner and the global branded footer so pages focus on their own content.
+- Added recent-message search, reply previews, editing of your own text messages, forwarding within the private conversation, emoji reactions, delete-for-everyone for your own messages, and local hide-for-me.
+- Added a Data Saver switch (60 instead of 200 recent messages, stronger photo compression, and shorter/lower-bitrate voice notes).
+- Added lazy photo loading and corrected the local font folder used by the stylesheet and offline cache.
+- Bumped the service-worker cache to v14.
